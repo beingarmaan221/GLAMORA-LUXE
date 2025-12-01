@@ -1,0 +1,315 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product - GLAMORA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;background:#fff;color:#333;line-height:1.6;}
+
+        .detail-nav{
+            position:fixed;top:0;left:0;right:0;background:#fff;z-index:999;
+            padding:20px 5%;display:flex;align-items:center;justify-content:space-between;
+            box-shadow:0 2px 20px rgba(0,0,0,0.08);
+        }
+        .nav-left{display:flex;align-items:center;gap:20px;}
+        .back-btn{
+            width:44px;height:44px;background:#000;color:#fff;border-radius:50%;
+            display:flex;align-items:center;justify-content:center;font-size:20px;
+            cursor:pointer;transition:0.3s;
+        }
+        .back-btn:hover{background:#333;}
+        .logo{font-size:28px;font-weight:700;color:#000;}
+        .nav-right{display:flex;align-items:center;gap:25px;}
+        .nav-right i{font-size:22px;color:#000;cursor:pointer;position:relative;}
+        .wishlist i{color:#000;}
+        #cartCount{
+            position:absolute;top:-8px;right:-8px;background:#e74c3c;color:#fff;
+            font-size:11px;font-weight:bold;width:18px;height:18px;border-radius:50%;
+            display:none;align-items:center;justify-content:center;
+        }
+
+        .detail-main{
+            max-width:1400px;margin:0 auto;padding:120px 5% 100px;
+            display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+        }
+        .product-img img{
+            width:100%;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,0.1);
+        }
+        .product-info h1{
+            font-size:36px;font-weight:600;margin-bottom:12px;line-height:1.2;
+        }
+        .brand{
+            font-size:16px;color:#666;margin-bottom:20px;text-transform:uppercase;letter-spacing:1px;
+        }
+        .price{
+            font-size:32px;font-weight:700;color:#000;margin-right:15px;
+        }
+        .old-price{
+            font-size:20px;color:#999;text-decoration:line-through;
+        }
+        .tax{
+            font-size:14px;color:#666;margin:10px 0 30px;
+        }
+
+        .size-section{margin:30px 0;}
+        .size-label{font-size:16px;font-weight:600;margin-bottom:12px;}
+        .sizes{display:flex;gap:12px;flex-wrap:wrap;}
+        .size{
+            min-width:60px;padding:12px 20px;border:2px solid #ddd;border-radius:12px;
+            text-align:center;font-weight:600;cursor:pointer;transition:0.3s;
+        }
+        .size:hover,.size.selected{
+            border-color:#000;background:#000;color:#fff;
+        }
+
+        .add-btn{
+            width:100%;padding:20px;background:#000;color:#fff;
+            border:none;border-radius:50px;font-size:18px;font-weight:600;
+            cursor:pointer;margin:40px 0;transition:0.3s;
+        }
+        .add-btn:hover{background:#222;}
+
+        .benefits{
+            display:flex;gap:40px;margin-top:40px;padding-top:30px;
+            border-top:1px solid #eee;font-size:14px;color:#555;
+        }
+        .benefit{
+            display:flex;align-items:center;gap:12px;
+        }
+        .benefit i{font-size:20px;}
+
+        @media (max-width:968px){
+            .detail-main{grid-template-columns:1fr;gap:50px;}
+            .product-info h1{font-size:30px;}
+            .price{font-size:28px;}
+        }
+        @media (max-width:480px){
+            .detail-nav{padding:15px 5%;}
+            .logo{font-size:24px;}
+            .detail-main{padding:100px 5% 60px;}
+            .add-btn{font-size:16px;padding:18px;}
+            .benefits{gap:20px;flex-direction:column;}
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="detail-nav">
+        <div class="nav-left">
+            <div class="back-btn" onclick="history.back()">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="logo">GLAMORA</div>
+        </div>
+        <div class="nav-right">
+            <i class="fas fa-search"></i>
+            <i class="far fa-heart wishlist"></i>
+            <div style="position:relative;">
+                <a href="cart.html"><i class="fas fa-shopping-bag"></i></a>
+                <span id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="detail-main" id="detail"></div>
+
+<script>
+// CART SYSTEM
+window.glamoraCart = window.glamoraCart || JSON.parse(localStorage.getItem("glamora_cart") || "[]");
+let cart = window.glamoraCart;
+
+function updateCartCount() {
+    const total = cart.reduce((s,i)=>s+i.qty,0);
+    document.querySelectorAll("#cartCount").forEach(el=>{
+        el.textContent=total;
+        el.style.display = total>0 ? "flex" : "none";
+    });
+}
+updateCartCount();
+
+// SAB PRODUCTS KA FULL DATA (48 products
+const allProducts = [
+    // DRESSES - 12
+    {id:"d1", cat:"dresses", brand:"GIA", name:"Black Mesh A-Line Dress", price:"₹2,999", oldPrice:"₹5,999", discount:"50% OFF", img:"dress1.webp", sizes:["XS","S","M","L","XL"]},
+
+    {id:"d2", cat:"dresses", brand:"GIA", name:"Red Floral Maxi Dress", price:"₹3,499", oldPrice:"₹6,999", discount:"50% OFF", img:"dresses3.webp", sizes:["S","M","L","XL"]},
+
+    {id:"d3", cat:"dresses", brand:"GIA", name:"Emerald Green Satin Dress", price:"₹4,299", oldPrice:"₹8,999", discount:"52% OFF", img:"dresses2 - copy.webp", sizes:["XS","S","M","L"]},
+
+    {id:"d4", cat:"dresses", brand:"GIA", name:"White Summer Cotton Dress", price:"₹2,499", oldPrice:"₹4,999", discount:"50% OFF", img:"dresses4.webp", sizes:["S","M","L","XL"]},
+
+    {id:"d5", cat:"dresses", brand:"GIA", name:"Navy Striped Shirt Dress", price:"₹1,999", oldPrice:"₹3,999", discount:"50% OFF", img:"dresses5.webp", sizes:["XS","S","M","L","XL"]},
+
+    {id:"d6", cat:"dresses", brand:"GIA", name:"Pink Organza Party Dress", price:"₹5,999", oldPrice:"₹12,999", discount:"54% OFF", img:"dresses6.webp", sizes:["XS","S","M"]},
+
+    {id:"d7", cat:"dresses", brand:"GIA", name:"Golden Sequin Gown", price:"₹7,999", oldPrice:"₹19,999", discount:"60% OFF", img:"dresses7.webp", sizes:["M","L","XL"]},
+
+    {id:"d8", cat:"dresses", brand:"GIA", name:"Beige Linen Shirt Dress", price:"₹2,799", oldPrice:"₹5,599", discount:"50% OFF", img:"dresses8.webp", sizes:["S","M","L","XL"]},
+
+    {id:"d9", cat:"dresses", brand:"GIA", name:"Maroon Velvet Evening Dress", price:"₹6,499", oldPrice:"₹14,999", discount:"57% OFF", img:"dresses9.webp", sizes:["S","M","L"]},
+
+    {id:"d10", cat:"dresses", brand:"GIA", name:"Ivory Designer Net Dress", price:"₹18,999", oldPrice:"₹35,999", discount:"47% OFF", img:"dresses10.webp", sizes:["Free Size"]},
+
+    {id:"d11", cat:"dresses", brand:"GIA", name:"Blue Denim Casual Dress", price:"₹1,699", oldPrice:"₹3,399", discount:"50% OFF", img:"dresses11.webp", sizes:["S","M","L","XL","XXL"]},
+
+    {id:"d12", cat:"dresses", brand:"GIA", name:"Black Metallic Ruffle Dress", price:"₹3,299", oldPrice:"₹6,999", discount:"53% OFF", img:"dresses2.webp", sizes:["XS","S","M","L"]},
+
+    // TOPS - 12
+    {id:"t1", cat:"tops", brand:"GIA", name:"White Ribbed Crop Top", price:"₹1,499", oldPrice:"₹2,999", discount:"50% OFF", img:"top1.webp", sizes:["XS","S","M","L"]},
+
+    {id:"t2", cat:"tops", brand:"GIA", name:"Black One-Shoulder Top", price:"₹1,899", oldPrice:"₹3,799", discount:"50% OFF", img:"top2.webp", sizes:["S","M","L"]},
+
+    {id:"t3", cat:"tops", brand:"GIA", name:"Pink Satin Wrap Top", price:"₹2,199", oldPrice:"₹4,399", discount:"50% OFF", img:"top3.webp", sizes:["XS","S","M","L","XL"]},
+
+    {id:"t4", cat:"tops", brand:"GIA", name:"Red Peplum Blouse", price:"₹2,499", oldPrice:"₹4,999", discount:"50% OFF", img:"top4.webp", sizes:["S","M","L"]},
+
+    {id:"t5", cat:"tops", brand:"GIA", name:"Blue Denim Corset Top", price:"₹1,999", oldPrice:"₹3,999", discount:"50% OFF", img:"top5.webp", sizes:["XS","S","M"]},
+
+    {id:"t6", cat:"tops", brand:"GIA", name:"Green Silk Cami Top", price:"₹1,799", oldPrice:"₹3,599", discount:"50% OFF", img:"top6.webp", sizes:["XS","S","M","L"]},
+
+    {id:"t7", cat:"tops", brand:"GIA", name:"Yellow Floral Puff Sleeve", price:"₹1,699", oldPrice:"₹3,399", discount:"50% OFF", img:"top7.webp", sizes:["S","M","L","XL"]},
+
+    {id:"t8", cat:"tops", brand:"GIA", name:"Lavender Off-Shoulder Top", price:"₹1,899", oldPrice:"₹3,799", discount:"50% OFF", img:"top8.webp", sizes:["XS","S","M"]},
+
+    {id:"t9", cat:"tops", brand:"GIA", name:"Beige Knit Sweater Top", price:"₹2,799", oldPrice:"₹5,599", discount:"50% OFF", img:"top9.webp", sizes:["S","M","L","XL"]},
+
+    {id:"t10", cat:"tops", brand:"GIA", name:"Navy Striped Shirt Top", price:"₹1,599", oldPrice:"₹3,199", discount:"50% OFF", img:"top10.webp", sizes:["XS","S","M"]},
+
+    {id:"t11", cat:"tops", brand:"GIA", name:"White Lace Detail Top", price:"₹2,099", oldPrice:"₹4,199", discount:"50% OFF", img:"top11.webp", sizes:["S","M","L"]},
+
+    {id:"t12", cat:"tops", brand:"GIA", name:"Black Sequin Party Top", price:"₹3,499", oldPrice:"₹6,999", discount:"50% OFF", img:"top1.webp", sizes:["XS","S","M","L"]},
+
+
+    // SAREES - 12
+    {id:"s1", cat:"sarees", brand:"GIA", name:"Ivory Net Designer Saree", price:"₹18,999", oldPrice:"₹35,999", discount:"47% OFF", img:"saree1.webp", sizes:["Free Size"]},
+
+    {id:"s2", cat:"sarees", brand:"GIA", name:"Royal Blue Banarasi Silk", price:"₹14,999", oldPrice:"₹29,999", discount:"50% OFF", img:"saree2.webp", sizes:["Free Size"]},
+
+    {id:"s3", cat:"sarees", brand:"GIA", name:"Pink Georgette Party Saree", price:"₹8,999", oldPrice:"₹17,999", discount:"50% OFF", img:"saree3.webp", sizes:["Free Size"]},
+
+{id:"s4", cat:"sarees", brand:"GIA", name:"Red Bridal Kanjivaram", price:"₹24,999", oldPrice:"₹49,999", discount:"50% OFF", img:"saree4.webp", sizes:["Free Size"]},
+
+{id:"s5", cat:"sarees", brand:"GIA", name:"Green Organza Festive Saree", price:"₹7,999", oldPrice:"₹15,999", discount:"50% OFF", img:"kurti1.webp", sizes:["Free Size"]},
+
+{id:"s6", cat:"sarees", brand:"GIA", name:"Golden Tissue Silk Saree", price:"₹12,999", oldPrice:"₹25,999", discount:"48% OFF", img:"kurrti2.webp", sizes:["Free Size"]},
+
+{id:"s7", cat:"sarees", brand:"GIA", name:"Black Sequence Party Saree", price:"₹9,999", oldPrice:"₹19,999", discount:"50% OFF", img:"kurti3.webp", sizes:["Free Size"]},
+
+{id:"s8", cat:"sarees", brand:"GIA", name:"Maroon Velvet Saree", price:"₹11,999", oldPrice:"₹23,999", discount:"50% OFF", img:"kuri4.webp", sizes:["Free Size"]},
+
+{id:"s9", cat:"sarees", brand:"GIA", name:"Peach Chiffon Saree", price:"₹6,999", oldPrice:"₹13,999", discount:"50% OFF", img:"saree1.webp", sizes:["Free Size"]},
+
+{id:"s10", cat:"sarees", brand:"GIA", name:"White Chikankari Saree", price:"₹10,999", oldPrice:"₹21,999", discount:"50% OFF", img:"saree2.webp", sizes:["Free Size"]},
+
+{id:"s11", cat:"sarees", brand:"GIA", name:"Purple Pure Silk Saree", price:"₹13,999", oldPrice:"₹27,999", discount:"50% OFF", img:"kurti8.webp", sizes:["Free Size"]},
+
+{id:"s12", cat:"sarees", brand:"GIA", name:"Beige Embroidered Saree", price:"₹15,999", oldPrice:"₹31,999", discount:"49% OFF", img:"kurti9.webp", sizes:["Free Size"]},
+
+    // ... baaki sarees bhi same format mein hain (space ke liye short kiya)
+
+    // KURTIS - 12
+    {id:"k1", cat:"kurtis", brand:"GIA", name:"Yellow Anarkali Kurti Set", price:"₹3,999", oldPrice:"₹7,999", discount:"50% OFF", img:"kurti1.webp", sizes:["S","M","L","XL"]},
+
+    {id:"k2", cat:"kurtis", brand:"GIA", name:"Green Printed Straight Kurti", price:"₹1,799", oldPrice:"₹3,599", discount:"50% OFF", img:"kurti2.webp", sizes:["XS","S","M","L","XL"]},
+
+    {id:"k3", cat:"kurtis", brand:"GIA", name:"Maroon Embroidered Kurti", price:"₹2,599", oldPrice:"₹5,199", discount:"50% OFF", img:"kurti3.webp", sizes:["S","M","L","XL"]},
+
+{id:"k4", cat:"kurtis", brand:"GIA", name:"Blue Rayon Long Kurti", price:"₹1,999", oldPrice:"₹3,999", discount:"50% OFF", img:"kurti4.webp", sizes:["XS","S","M","L"]},
+
+{id:"k5", cat:"kurtis", brand:"GIA", name:"Pink Chikankari Kurti", price:"₹2,999", oldPrice:"₹5,999", discount:"50% OFF", img:"kurti5.webp", sizes:["S","M","L","XL"]},
+
+{id:"k6", cat:"kurtis", brand:"GIA", name:"Black Angrakha Style Kurti", price:"₹2,799", oldPrice:"₹5,599", discount:"50% OFF", img:"kurti6.webp", sizes:["XS","S","M","L"]},
+
+{id:"k7", cat:"kurtis", brand:"GIA", name:"White Cotton Straight Kurti", price:"₹1,699", oldPrice:"₹3,399", discount:"50% OFF", img:"kurti7.webp", sizes:["S","M","L","XL"]},
+
+{id:"k8", cat:"kurtis", brand:"GIA", name:"Red Festive Kurti Set", price:"₹4,499", oldPrice:"₹8,999", discount:"50% OFF", img:"kurti8.webp", sizes:["M","L","XL"]},
+
+{id:"k9", cat:"kurtis", brand:"GIA", name:"Beige Palazzo Kurti Set", price:"₹3,299", oldPrice:"₹6,599", discount:"50% OFF", img:"kurti9.webp", sizes:["S","M","L"]},
+
+{id:"k10", cat:"kurtis", brand:"GIA", name:"Navy Blue A-Line Kurti", price:"₹2,199", oldPrice:"₹4,399", discount:"50% OFF", img:"kurti10.webp", sizes:["XS","S","M","L","XL"]},
+
+
+{id:"k11", cat:"kurtis", brand:"GIA", name:"Purple Georgette Kurti", price:"₹2,899", oldPrice:"₹5,799", discount:"50% OFF", img:"kurti1.webp", sizes:["S","M","L"]},
+
+{id:"k12", cat:"kurtis", brand:"GIA", name:"Peach Designer Kurti Set", price:"₹3,599", oldPrice:"₹7,199", discount:"50% OFF", img:"kurti2.webp", sizes:["XS","S","M","L","XL"]}
+
+    // ... baaki kurtis bhi
+];
+
+// GET CURRENT PRODUCT
+let currentProduct = JSON.parse(localStorage.getItem("currentProduct"));
+
+// Agar product missing ho ya sizes na ho to allProducts se full data le lo
+if (currentProduct) {
+    const fullData = allProducts.find(item => item.id === currentProduct.id);
+    if (fullData) {
+        currentProduct = {...currentProduct, ...fullData}; // merge
+        if (!currentProduct.sizes) currentProduct.sizes = ["Free Size"]; // fallback
+    }
+} else {
+    document.getElementById("detail").innerHTML = "<h1 style='text-align:center;padding:200px;'>Product Not Found</h1>";
+    throw new Error("No product data");
+}
+
+// RENDER DETAIL PAGE
+document.getElementById("detail").innerHTML = `
+    <div class="product-img">
+        <img src="${currentProduct.img}" alt="${currentProduct.name}">
+    </div>
+    <div class="product-info">
+        <div class="brand">${currentProduct.brand || 'GIA'}</div>
+        <h1>${currentProduct.name}</h1>
+        <div style="margin:15px 0;">
+            <span class="price">${currentProduct.price}</span>
+            <span class="old-price">${currentProduct.oldPrice || ''}</span>
+        </div>
+        <div class="tax">MRP incl. of all taxes</div>
+
+        <div class="size-section">
+            <div class="size-label">SELECT SIZE</div>
+            <div class="sizes">
+                ${currentProduct.sizes.map(s => `<div class="size" onclick="selectSize(this)">${s}</div>`).join("")}
+            </div>
+        </div>
+
+        <button class="add-btn" onclick="addToBag()">ADD TO BAG</button>
+
+        <div class="benefits">
+            <div class="benefit">Free Shipping</div>
+            <div class="benefit">Easy Returns</div>
+            <div class="benefit">Fresh Fashion</div>
+        </div>
+    </div>
+`;
+
+function selectSize(el) {
+    document.querySelectorAll(".size").forEach(s => s.classList.remove("selected"));
+    el.classList.add("selected");
+}
+
+function addToBag() {
+    const item = {id:currentProduct.id, name:currentProduct.name, price:currentProduct.price, img:currentProduct.img, qty:1};
+    const ex = cart.find(i=>i.id===item.id);
+    if(ex) ex.qty++; else cart.push(item);
+    localStorage.setItem("glamora_cart", JSON.stringify(cart));
+    window.glamoraCart = cart;
+    updateCartCount();
+
+    const t = document.createElement("div");
+    t.textContent = "Added to bag!";
+    t.style.cssText = "position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:16px 50px;border-radius:50px;z-index:99999;font-weight:600;";
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),2000);
+}
+</script>
+</body>
+</html>

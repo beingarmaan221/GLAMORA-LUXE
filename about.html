@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - GLAMORA</title>
+
+    <script>
+        if (performance.getEntriesByType("navigation")[0].type === "reload") {
+          window.location.href = "index.html";
+        }
+      </script>
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;background:#fff;color:#333;line-height:1.8;}
+
+        /* NAVBAR */
+        .navbar{
+            position:fixed;top:0;left:0;right:0;background:#fff;z-index:1000;
+            padding:20px 5%;display:flex;align-items:center;justify-content:space-between;
+            box-shadow:0 2px 20px rgba(0,0,0,0.05);height:84px;
+        }
+        .hamburger{display:none;font-size:28px;cursor:pointer;color:#000;}
+        .nav-left{display:flex;gap:60px;align-items:center;font-weight:500;font-size:15px;position:relative;}
+        .nav-left a{color:#333;text-decoration:none;transition:0.3s;position:relative;}
+        .nav-left a:hover{color:#000;font-weight:600;}
+
+        /* DROPDOWN */
+        .dropdown{position:relative;}
+        .dropdown-content{
+            position:absolute;top:100%;left:50%;transform:translateX(-50%);
+            background:#fff;box-shadow:0 10px 30px rgba(0,0,0,0.15);
+            min-width:220px;border-radius:12px;overflow:hidden;display:none;z-index:999;
+        }
+        .dropdown:hover .dropdown-content{display:block;}
+        .dropdown-content a{
+            display:block;padding:14px 20px;color:#333 !important;font-size:14px;
+            transition:0.3s;
+        }
+        .dropdown-content a:hover{background:#f5f5f5;color:#000 !important;font-weight:600;}
+
+        .logo{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#000;text-decoration:none !important;}
+        .cart-btn{background:#000;color:#fff;padding:13px 32px;border-radius:50px;font-weight:600;cursor:pointer;transition:0.3s;}
+        .cart-btn:hover{background:#222;}
+
+        /* MOBILE MENU */
+        .mobile-menu{
+            position:fixed;top:0;right:-100%;width:100%;height:100vh;background:#fff;
+            z-index:999;padding:120px 40px 60px;transition:0.5s ease;overflow-y:auto;
+        }
+        .mobile-menu.active{right:0;}
+        .mobile-menu a{display:block;padding:18px 0;font-size:20px;color:#333;border-bottom:1px solid #eee;font-weight:500;}
+
+        /* ABOUT PAGE */
+        .about-container{max-width:1400px;margin:120px auto 100px;padding:0 5%;}
+        .breadcrumb{font-size:14px;color:#777;margin-bottom:20px;}
+        .breadcrumb a{color:#777;text-decoration:none;}
+        .breadcrumb a:hover{color:#000;}
+        h1{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;margin:40px 0 60px;text-align:center;}
+
+        .tabs{
+            display:flex;justify-content:center;gap:60px;border-bottom:2px solid #eee;
+            padding-bottom:15px;margin-bottom:60px;font-size:18px;font-weight:600;flex-wrap:wrap;
+        }
+        .tab-item{cursor:pointer;padding:10px 0;position:relative;color:#666;transition:0.3s;}
+        .tab-item.active{color:#000;font-weight:700;}
+        .tab-item.active::after{content:'';position:absolute;bottom:-17px;left:0;width:100%;height:4px;background:#000;}
+
+        .tab-content{display:none;}
+        .tab-content.active{display:block;}
+        .content-section p{margin-bottom:22px;color:#444;font-size:16px;}
+        .content-section h3{font-size:26px;margin:40px 0 20px;font-weight:700;}
+
+        .brand-grid{
+            display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;margin-top:50px;
+        }
+        .brand-card{
+            background:#f9f9f9;padding:30px;border-radius:18px;text-align:center;transition:0.3s;
+        }
+        .brand-card:hover{transform:translateY(-10px);box-shadow:0 15px 40px rgba(0,0,0,0.1);}
+        .brand-card h4{font-size:22px;margin-bottom:12px;color:#000;}
+
+        @media (max-width:768px){
+            .hamburger{display:block !important;}
+            .nav-left{display:none !important;}
+            .logo{position:absolute;left:50%;transform:translateX(-50%);font-size:30px;}
+            h1{font-size:36px;}
+            .tabs{gap:30px;font-size:16px;}
+            .dropdown:hover .dropdown-content{display:none;}
+            .logo{
+                left: 48%;
+            }
+
+            .dropdown a{
+                text-decoration: none;
+            }
+
+            .mobile-menu a{
+                text-decoration: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+
+    <div class="nav-left">
+        <a href="index.html">HOME</a>
+
+        <div class="dropdown">
+            <a href="productsss.html">MENS</a>
+            <div class="dropdown-content">
+                <!-- <a href="mens.html#shirts">Shirts</a>
+                <a href="mens.html#tshirts">T-Shirts</a>
+                <a href="mens.html#kurtas">Kurtas</a>
+                <a href="mens.html#jeans">Jeans</a> -->
+                <a href="productsss.html?id=shirts" onclick="event.stopPropagation();">Shirts</a>
+                <a href="productsss.html?id=tshirts" onclick="event.stopPropagation();">T-Shirts</a>
+               
+                
+                <a href="jacket.html" onclick="event.stopPropagation();">Jackets</a>
+                <a href="productsss.html?id=jeans" onclick="event.stopPropagation();">Jeans</a>
+
+
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <a href="women.html">WOMEN</a>
+            <div class="dropdown-content">
+               
+                <a href="women.html?id=dresses">Dresses</a>
+                <a href="women.html?id=tops">Tops</a>
+                   <a href="women.html?id=sarees">Sarees</a>
+                   <a href="women.html?id=kurtis">Kurtis</a>
+            
+
+            </div>
+        </div>
+
+
+
+
+
+
+        <div class="dropdown">
+            <a href="kids.html">KIDS</a>
+            <div class="dropdown-content">
+                <a href="kids.html#boys">Boys</a>
+                <a href="kids.html#girls">Girls</a>
+                <a href="kids.html#babycare">Baby Care</a>
+            </div>
+        </div>
+
+        <a href="about.html" class="active">ABOUT</a>
+        <a href="contact.html">CONTACT</a>
+    </div>
+
+    <a href="index.html" class="logo">GLAMORA</a>
+
+    <button class="cart-btn" onclick="location.href='cart.html'">CART</button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">HOME</a>
+    <a href="productsss.html">MENS</a>
+    <a href="women.html">WOMEN</a>
+    <a href="kids.html">KIDS</a>
+    <a href="about.html">ABOUT</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="cart.html">MY CART</a>
+</div>
+
+<!-- ABOUT CONTENT -->
+<div class="about-container">
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> / About Us
+    </div>
+    <h1>ABOUT US</h1>
+
+    <div class="tabs">
+        <div class="tab-item active" onclick="openTab('about')">ABOUT GLAMORA</div>
+        <div class="tab-item" onclick="openTab('vision')">OUR VISION</div>
+        <div class="tab-item" onclick="openTab('mission')">MISSION STATEMENT</div>
+        <div class="tab-item" onclick="openTab('community')">COMMUNITY</div>
+    </div>
+
+    <!-- TAB 1 -->
+    <div id="about" class="tab-content active">
+        <div class="content-section">
+            <p>Established in 2025, <strong>GLAMORA</strong> is India’s most loved premium fashion & lifestyle destination. We bring you handpicked collections across women’s wear, menswear, kidswear, beauty, accessories and home decor — all designed to make every moment glamorous.</p>
+            <p>We are a young, bold and passionate team that lives and breathes fashion. From trend-first designs to premium quality fabrics — everything at GLAMORA is crafted with love, keeping you at the center of our universe.</p>
+            <p>With lightning-fast delivery, easy returns, and 24×7 customer happiness team — shopping with GLAMORA feels like magic.</p>
+
+            <h3>Our Family of Brands</h3>
+            <div class="brand-grid">
+                <div class="brand-card">
+                    <h4>GLAMORA</h4>
+                    <p>Our flagship brand — 1000+ in-house designs across all categories. Premium. Affordable. Iconic.</p>
+                </div>
+                <div class="brand-card">
+                    <h4>GLAMORA STUDIO</h4>
+                    <p>Limited drops, celebrity collabs, couture pieces — for the fearless fashion lover.</p>
+                </div>
+                <div class="brand-card">
+                    <h4>GLAMORA KIDS</h4>
+                    <p>Cute, comfy and super stylish outfits for your little stars.</p>
+                </div>
+                <div class="brand-card">
+                    <h4>GLAMORA BEAUTY & HOME</h4>
+                    <p>Perfumes, makeup, candles, decor — because glamour doesn’t stop at clothes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div id="vision" class="tab-content">
+        <div class="content-section">
+            <p><strong>Our Vision</strong> is to become India’s No.1 fashion & lifestyle brand that empowers every individual to express their unique style confidently and effortlessly.</p>
+            <p>We dream of a world where fashion is inclusive, sustainable, and joyful — where getting ready every morning feels like a celebration.</p>
+            <p>GLAMORA is not just a store — it’s a movement. A movement of self-love, boldness, and unapologetic glamour.</p>
+        </div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div id="mission" class="tab-content">
+        <div class="content-section">
+            <p><strong>Our Mission</strong> is simple:</p>
+            <p>Deliver trend-first fashion at lightning speed • Use premium & sustainable fabrics • Make shopping seamless & delightful • Put a smile on every customer’s face • Grow responsibly while giving back to society</p>
+            <p>We promise to stay obsessed with quality, obsessed with you, and obsessed with making India more glamorous — one outfit at a time.</p>
+        </div>
+    </div>
+
+    <!-- TAB 4 -->
+    <div id="community" class="tab-content">
+        <div class="content-section">
+            <p>We are more than a brand — we are a <strong>family of 5 million+ happy customers</strong> who believe in living boldly and beautifully.</p>
+            <p>From sponsoring local artists to planting 1 tree for every order — GLAMORA is committed to creating a positive impact.</p>
+            <p>Join the #GlamoraTribe — tag us @glamora.official and become part of India’s fastest growing fashion community!</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Hamburger Menu
+document.getElementById("hamburger").addEventListener("click", e=>{
+    e.stopPropagation();
+    document.getElementById("mobileMenu").classList.toggle("active");
+});
+document.addEventListener("click", e=>{
+    const menu = document.getElementById("mobileMenu");
+    const ham = document.getElementById("hamburger");
+    if (!menu.contains(e.target) && !ham.contains(e.target)) {
+        menu.classList.remove("active");
+    }
+});
+
+// Tabs
+function openTab(tabName) {
+    document.querySelectorAll(".tab-content").forEach(tab => tab.classList.remove("active"));
+    document.querySelectorAll(".tab-item").forEach(item => item.classList.remove("active"));
+    
+    document.getElementById(tabName).classList.add("active");
+    document.querySelector(`.tab-item[onclick="openTab('${tabName}')"]`).classList.add("active");
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- PREMIUM DARK FOOTER - GLAMORA (har page pe dikhega) -->
+<footer class="glamora-footer">
+    <div class="footer-container">
+        <!-- Column 1 -->
+        <div class="footer-col">
+            <h4>MAY WE HELP YOU?</h4>
+            <ul>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">My Order</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Email Unsubscribe</a></li>
+                <li><a href="#">Sitemap</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h4>THE COMPANY</h4>
+            <ul>
+                <li><a href="#">About GLAMORA</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Legal</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+                <li><a href="#">Cookie Settings</a></li>
+                <li><a href="#">Corporate Information</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h4>STORE LOCATOR</h4>
+            <div class="locator">
+                <a href="#" class="locator-link">Country/Region, City <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="newsletter">
+                <h4>SIGN UP FOR GLAMORA UPDATES</h4>
+                <p>By entering your email address below, you consent to receiving our newsletter with access to our latest collections, events and initiatives. More details on this are provided in our <a href="#">Privacy Policy</a>.</p>
+                <div class="email-input">
+                    <input type="email" placeholder="Email">
+                    <button><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="country">
+                <h4>COUNTRY/REGION</h4>
+                <p><u>India</u></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-container">
+            <div class="brand-name">GLAMORA</div>
+            <div class="copyright">© 2025 GLAMORA. All rights reserved.</div>
+        </div>
+    </div>
+</footer>
+
+<!-- FOOTER CSS (head mein ya style tag mein daal de) -->
+<style>
+.glamora-footer {
+    background: #000;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    padding: 80px 5% 0;
+    margin-top: 100px;
+}
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid #333;
+}
+.footer-col h4 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    opacity: 0.8;
+}
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-col ul li {
+    margin-bottom: 14px;
+}
+.footer-col ul li a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.footer-col ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+.locator-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.newsletter h4 { margin: 40px 0 15px; font-size: 13px; letter-spacing: 2px; }
+.newsletter p { font-size: 13px; line-height: 1.6; opacity: 0.8; margin-bottom: 20px; }
+.email-input {
+    display: flex;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 10px;
+    width: 100%;
+    max-width: 380px;
+}
+.email-input input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    flex: 1;
+    font-size: 15px;
+}
+.email-input button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.country h4 { margin: 50px 0 10px; font-size: 13px; letter-spacing: 2px; }
+.country p { font-size: 14px; }
+
+/* Bottom Bar */
+.footer-bottom {
+    background: #000;
+    padding: 30px 5%;
+    text-align: center;
+    border-top: 1px solid #333;
+}
+.footer-bottom-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.copyright {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 968px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .footer-bottom-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .brand-name { font-size: 28px; }
+}
+@media (max-width: 600px) {
+    .glamora-footer { padding: 60px 5% 0; }
+    .footer-col h4 { font-size: 12px; }
+    .email-input { max-width: 100%; }
+}
+/* Privacy Policy ka blue color hatao – bilkul white kar do */
+.newsletter p a,
+.footer-col a[href*="Privacy"] {
+    color: #fff !important;
+    text-decoration: underline !important;
+}
+
+/* Hover pe bhi white rahe */
+.newsletter p a:hover,
+.footer-col a:hover {
+    color: #fff !important;
+    opacity: 0.8;
+}
+
+</style>
+
+
+
+
+
+</body>
+</html>

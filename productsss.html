@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Shirts - GLAMORA</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;background:#fafafa;}
+
+        html {
+  scroll-behavior: smooth;
+}
+        /* TERA WAHI PURA NAVBAR CSS (bilkul same) */
+        .navbar {
+            position:fixed; top:0; left:0; right:0; background:#fff; z-index:1000;
+            padding:20px 5%; display:flex; align-items:center; justify-content:space-between;
+            box-shadow:0 2px 20px rgba(0,0,0,0.05);
+        }
+        .hamburger {display:none;font-size:28px;cursor:pointer;color:#000;}
+        .nav-left {display:flex;align-items:center;gap:50px;font-weight:500;font-size:15px;}
+        .nav-left a, .dropdown > a {color:#333;text-decoration:none !important;transition:0.3s;}
+        .nav-left a:hover, .dropdown:hover > a {color:#000;}
+        .dropdown {position:relative;}
+        .dropdown > a::after {content:'\f078';font-family:'Font Awesome 6 Free';font-weight:900;margin-left:6px;font-size:11px;opacity:0.6;}
+        .dropdown-content {
+            position:absolute;top:100%;left:50%;transform:translateX(-50%);
+            background:#fff;min-width:210px;padding:18px 0;border-radius:14px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.15);opacity:0;visibility:hidden;
+            transition:all 0.35s ease;margin-top:15px;z-index:999;
+        }
+        .dropdown:hover .dropdown-content {opacity:1;visibility:visible;margin-top:8px;}
+        .dropdown-content a {display:block;padding:12px 28px;color:#555;font-size:14.5px;}
+        .dropdown-content a:hover {background:#f9f9f9;color:#000;padding-left:34px;}
+        .logo {font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:#000;text-decoration:none;}
+        .nav-right {display:flex;align-items:center;gap:24px;}
+        .nav-right i {font-size:20px;cursor:pointer;color:#000;transition:0.3s;}
+        .nav-right i:hover {color:#333;}
+        .cart-btn {background:#000;color:#fff;padding:12px 24px;border-radius:50px;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;position:relative;}
+        .cart-count {position:absolute;top:-8px;right:-8px;background:#e74c3c;color:#fff;font-size:12px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+        /* Search & Login Overlay - tera wahi */
+         .search-overlay, .login-overlay {position:fixed;top:0;left:0;width:100%;height:100vh;z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all 0.4s ease;}
+        .search-overlay.active, .login-overlay.active {opacity:1;visibility:visible;}
+        .search-overlay {background:rgba(0,0,0,0.92);}
+        .close-search {position:absolute;top:30px;right:5%;font-size:40px;color:#fff;cursor:pointer;}
+        .search-box input {width:90%;max-width:700px;padding:22px 80px 22px 30px;font-size:26px;border:none;border-radius:50px;outline:none;background:#fff;} */
+
+        /* Mobile Menu */
+        .mobile-menu {position:fixed;top:0;right:-100%;width:100%;height:100vh;background:#fff;z-index:998;padding:120px 40px 60px;transition:right 0.5s cubic-bezier(0.77,0,0.18,1);overflow-y:auto;}
+        .mobile-menu.active {right:0;} 
+
+
+
+
+    .add-to-cart-btn {
+    position: relative;
+    z-index: 2;
+    margin-top: 12px;
+    padding: 12px;
+    width: 100%;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Ye sabse important hai – button ke upar click block karega */
+.shirt-card {
+    position: relative;
+}
+.shirt-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 1;
+}
+
+
+
+
+        /* Shirts Section */
+        .container {padding:140px 5% 100px;}
+        .section-title {text-align:center;font-family:'Playfair Display',serif;font-size:48px;font-weight:700;margin-bottom:70px;color:#000;}
+        .shirts-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:35px;max-width:1400px;margin:0 auto;}
+        .shirt-card {background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.1);transition:all 0.4s;position:relative;}
+        .shirt-card:hover {transform:translateY(-15px);box-shadow:0 25px 50px rgba(0,0,0,0.2);}
+        .shirt-card img {width:100%;height:480px;object-fit:cover;}
+        .badge {position:absolute;top:15px;left:15px;background:#000;color:#fff;padding:6px 12px;font-size:12px;font-weight:600;letter-spacing:1.5px;}
+        .shirt-info {padding:22px;}
+        .shirt-info .brand {font-size:13px;color:#555;letter-spacing:1.5px;}
+        .shirt-info .name {font-size:16px;line-height:1.4;height:48px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin:8px 0;}
+        .shirt-info .price {font-size:18px;font-weight:700;}
+        /* Shirts ke name aur price pe blue color + underline hatao */
+.shirts-grid a {
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+.shirt-info .name,
+.shirt-info .price,
+.shirt-info .brand {
+    color: inherit !important;
+}
+/* 
+        @media (max-width:1024px){.shirts-grid{grid-template-columns:repeat(3,1fr);}}
+
+        @media (max-width:768px){
+
+       .section-title{
+        margin-top: -30px;
+        margin-bottom: 30px;
+        flex-wrap: nowrap;
+       }
+
+    .shirts-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;  
+        gap: 20px !important;
+        padding: 0 16px !important;
+        margin: 20px auto !important;
+        max-width: 100% !important;
+    } 
+
+    
+
+
+
+
+     .shirt-card {
+
+        width: 100% !important;
+        margin: 0 !important;
+    } 
+
+   
+
+
+
+
+ 
+    .shirt-card img {
+        height: 340px !important;
+        object-fit: cover !important;
+    } 
+   
+
+
+
+
+
+    .shirt-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+
+    
+     .badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #000;
+        color: #fff;
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        border-radius: 4px;
+        z-index: 2;
+    } 
+
+    
+    .color-options {
+        display: flex;
+        gap: 8px;
+        margin: 8px 0;
+    }
+    .color-circle {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid #eee;
+    }
+
+    .shirt-info {
+        padding: 16px 12px 20px;
+    }
+
+    .shirt-info .brand {
+        font-size: 13px;
+        color: #555;
+        letter-spacing: 1.2px;
+        margin-bottom: 4px;
+    }
+
+    .shirt-info .name {
+        font-size: 14.5px;
+        line-height: 1.35;
+        height: 48px;
+        overflow: hidden;
+        margin: 6px 0;
+        color: #000;
+        font-weight: 500;
+    }
+
+    .shirt-info .price {
+        font-size: 18px;
+        font-weight: 700;
+        color: #000;
+    }
+
+
+
+        .hamburger{display:block;}
+
+        .nav-left,.nav-right
+
+         .cart-btn,.nav-right 
+
+         .fa-user{display:none;}
+        }
+
+
+
+        @media (max-width:480px){
+
+           
+       
+
+            .shirts-grid {
+        grid-template-columns: 2,1fr !important;
+        padding: 0 20px !important;
+    }
+    .shirt-card img {
+        height: 300px !important;
+    }
+    
+
+            .section-title{font-size:38px;}
+        }  */
+
+
+/* TABLET VIEW (1024px) */
+@media (max-width:1024px){
+    .shirts-grid{
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+/* MOBILE VIEW (768px) — MAIN FIX */
+@media (max-width:768px){
+
+    .section-title{
+        margin-top: -30px;
+        margin-bottom: 30px;
+        flex-wrap: nowrap;
+    }
+/* 
+
+
+    .shirts-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 18px !important;
+        padding: 0 14px !important;
+    }
+
+    .shirt-card img {
+        height: 320px !important;
+        object-fit: cover !important;
+        width: 100%;
+    }
+
+    .shirt-info {
+        padding: 12px;
+    }
+
+  
+     .nav-left{
+        display: none !important;
+     }
+
+    .hamburger {
+        display: block !important;
+    }
+
+    #openLogin{
+        display: none;
+    }
+
+
+    .shirt-info .brand {
+        font-size: 13px;
+        color: #666;
+        letter-spacing: 1.2px;
+        margin-bottom: 4px;
+    }
+
+    .shirt-info .name {
+        font-size: 14px;
+        line-height: 1.4;
+        height: 44px;
+        overflow: hidden;
+        margin: 6px 0 10px;
+        font-weight: 500;
+        color: #000;
+    }
+
+    .shirt-info .price {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+   
+    .badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #000;
+        color: #fff;
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 4px;
+        z-index: 2;
+    }
+
+} */
+
+
+
+.shirts-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 18px !important;
+        padding: 0 14px !important;
+    }
+
+    .shirt-card {
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        transition: all 0.25s ease;
+    }
+
+    .shirt-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+    }
+
+    .shirt-card img {
+        width: 100%;
+        height: 290px !important;
+        object-fit: cover !important;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .shirt-info {
+        padding: 14px 12px 18px;
+     
+    }
+
+    .brand {
+        font-size: 13px;
+        color: #777;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+    }
+
+    .name {
+        font-size: 14.5px;
+        line-height: 1.35;
+        min-height: 44px;
+        margin-bottom: 10px;
+        /* color: #111; */
+      
+        font-weight: 500;
+    }
+/* 
+    .name{
+        color: #111;
+    } */
+
+    .price {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        /* color: #000; */
+        color: white;
+    }
+
+    .add-btn {
+        width: 100%;
+        padding: 12px 0;
+        border-radius: 30px;
+        background: #000;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        border: none;
+        transition: background 0.25s ease;
+    }
+
+    .add-btn:active {
+        background: #222;
+    }
+
+    .badge {
+        top: 10px;
+        left: 10px;
+        padding: 5px 12px;
+        font-size: 10px;
+        border-radius: 6px;
+    }
+
+
+
+
+  
+    .nav-left{
+        display: none !important;
+     }
+
+    .hamburger {
+        display: block !important;
+    }
+
+    #openLogin{
+        display: none;
+    }
+
+
+
+
+
+}
+
+
+
+
+
+
+
+/* EXTRA SMALL MOBILE (480px) */
+@media (max-width:480px){
+    
+    .shirts-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 14px !important;
+        padding: 0 10px !important;
+    }
+
+    .shirt-card img {
+        height: 260px !important;
+    }
+
+
+    .section-title{
+        font-size: 34px;
+    }
+}
+
+
+
+/* Mobile pe dropdown ko properly dikhao */
+/* @media (max-width: 768px) {
+    .dropdown-content {
+        position: static !important;
+        display: none;
+        background: #fafafa;
+        box-shadow: none !important;
+        border-radius: 0;
+        margin-top: 0;
+        padding: 15px 30px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+    .dropdown-content a {
+        padding: 14px 0 !important;
+        padding-left: 0 !important;
+        font-size: 16px;
+        border-bottom: 1px solid #eee;
+    }
+    .dropdown-content a:last-child {
+        border-bottom: none;
+    }
+} */
+
+/* Shirts aur T-Shirts ke neeche underline hatao */
+.shirts-grid a {
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+/* Agar brand, name, price bhi blue ho rahe hain toh ye bhi daal de */
+/* .shirt-info .brand,
+.shirt-info .name,
+.shirt-info .price {
+    color: inherit !important;
+} */
+
+        .mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background: #fff;
+    z-index: 998;
+    transition: right 0.4s ease;
+    padding-top: 100px;
+    overflow-y: auto;
+}
+
+.cart-btn i{
+    color: white;
+}
+
+
+.mobile-menu.active {
+    right: 0;
+} 
+
+/* Mobile mein cart dikhao, lock bilkul nahi */
+@media (max-width: 992px) {
+    .mobile-cart-only { display: flex !important; }
+    .desktop-cart-only { display: none !important; }
+    .nav-right .fa-lock { display: none !important; }   /* lock hata diya */
+    
+
+.cart-btn i{
+    color: black;
+}
+}
+
+/* Desktop mein mobile wala cart chhupao */
+@media (min-width: 993px) {
+    .mobile-cart-only { display: none !important; }
+    .desktop-cart-only { display: flex !important; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <div class="nav-left">
+            <a href="index.html">HOME</a>
+            <div class="dropdown"><a href="#">MENS</a>
+                 <div class="dropdown-content">
+                    <a href="productsss.html?id=shirts">Shirts</a> 
+                    <a href="productsss.html?id=tshirts">T-Shirts</a>
+                   
+                    <a href="jacket.html">Jackets</a>
+                    <a href="productsss.html?id=jeans">Jeans</a>
+                </div>
+            </div>
+
+            <div class="dropdown"><a href="#">WOMEN</a>
+                <div class="dropdown-content">
+                    <!-- <a href="#">Dresses</a><a href="#">Tops</a><a href="#">Sarees</a><a href="#">Kurtis</a> -->
+                    <a href="women.html?id=dresses">Dresses</a>
+                    <a href="women.html?id=tops">Tops</a>
+                       <a href="women.html?id=sarees">Sarees</a>
+                       <a href="women.html?id=kurtis">Kurtis</a>
+                </div>
+            </div>
+            <div class="dropdown"><a href="#">KIDS</a>
+                <div class="dropdown-content">
+                    <a href="kids.html">Boys</a><a href="kids.html">Girls</a><a href="kids.html">Toys</a>
+                </div>
+            </div>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+        <a href="index.html" class="logo">GLAMORA</a>
+       
+<!-- YE PURA NAV-RIGHT REPLACE KAR DE (bas ye ek jagah) -->
+<div class="nav-right">
+    <i class="fas fa-search" id="openSearch"></i>
+
+    <!-- YE CART MOBILE KE LIYE DIKHEGA -->
+    <button class="cart-btn mobile-cart-only" onclick="window.location.href='cart.html'" style="position:relative; background:none; border:none; color:#000; cursor:pointer; padding:0; font-size:14px; font-weight:500; display:none; align-items:center; gap:8px;">
+        <i class="fas fa-shopping-bag"></i> 
+        <span style="font-size:13px;">CART</span>
+        <span class="cart-count" id="cartCountMobile" style="position:absolute; top:-10px; right:-8px; background:#e74c3c; color:#fff; font-size:11px; font-weight:bold; min-width:20px; height:20px; border-radius:50%; display:none; align-items:center; justify-content:center; border:2px solid #fff; padding:0 5px;">0</span>
+    </button>
+
+    <!-- Desktop wala cart (tera purana wala) -->
+    <button class="cart-btn desktop-cart-only" onclick="window.location.href='cart.html'" style="position:relative;">
+        <i class="fas fa-shopping-bag"></i> MY CART
+        <span class="cart-count" id="cartCount" style="position:absolute; top:-10px; right:-10px; background:#e74c3c; color:#fff; font-size:11px; font-weight:bold; min-width:20px; height:20px; border-radius:50%; display:none; align-items:center; justify-content:center; border:2px solid #000; padding:0 5px;">0</span>
+    </button>
+
+    <i class="fas fa-user" id="openLogin"></i>
+</div>
+
+    </nav> 
+
+
+
+    <!-- MOBILE MENU (ye add kar de) -->
+<div class="mobile-menu">
+    <div style="padding:20px 30px;">
+        <a href="index.html" style="display:block;padding:18px 0;font-size:20px;color:#000;text-decoration:none;border-bottom:1px solid #eee;">HOME</a>
+        
+        <div style="border-bottom:1px solid #eee;">
+            <div style="padding:18px 0;font-size:20px;color:#000;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display==='block'?'none':'block'">
+                MENS <i class="fas fa-chevron-down"></i>
+            </div>
+            <div style="display:none;background:#f8f8f8;padding:10px 20px;">
+                <a href="productsss.html?id=shirts" style="display:block;padding:14px 0;color:#333;font-size:17px; text-decoration: none;">Shirts</a>
+                <a href="productsss.html?id=tshirts" style="display:block;padding:14px 0;color:#333;font-size:17px ; text-decoration: none;">T-Shirts</a>
+             
+                <a href="jacket.html" style="display:block;padding:14px 0;color:#333;font-size:17px;text-decoration: none;">Jackets</a>
+                <a href="productsss.html?id=jeans" style="display:block;padding:14px 0;color:#333;font-size:17px;text-decoration: none;">Jeans</a>
+            </div>
+        </div>
+
+
+        <div style="border-bottom:1px solid #eee;">
+            <div style="padding:18px 0;font-size:20px;color:#000;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display==='block'?'none':'block'">
+                WOMEN <i class="fas fa-chevron-down"></i>
+            </div>
+            <div style="display:none;background:#f8f8f8;padding:10px 20px;">
+                <a href="women.html?id=dresses" style="display:block;padding:14px 0;color:#333;font-size:17px; text-decoration: none;">Dresses</a>
+
+                <a href="women.html?id=tops" style="display:block;padding:14px 0;color:#333;font-size:17px ; text-decoration: none;">Tops</a>
+             
+                <a href="women.html?id=sarees" style="display:block;padding:14px 0;color:#333;font-size:17px;text-decoration: none;">Sarees</a>
+
+                <a href="women.html?id=kurtis" style="display:block;padding:14px 0;color:#333;font-size:17px;text-decoration: none;">Kurtis</a>
+            </div>
+        </div>
+
+
+
+        <div style="border-bottom:1px solid #eee;">
+            <div style="padding:18px 0;font-size:20px;color:#000;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display==='block'?'none':'block'">
+                KIDS <i class="fas fa-chevron-down"></i>
+            </div>
+
+            <div style="display:none;background:#f8f8f8;padding:10px 20px;">
+                <a href="kids.html" style="display:block;padding:14px 0;color:#333;font-size:17px;text-decoration: none;text-decoration: none;">Boys</a>
+                <a href="kids.html" style="display:block;padding:14px 0;color:#333;font-size:17px;text-decoration: none;text-decoration: none;">Girls</a>
+                <a href="kids.html" style="display:block;padding:14px 0;color:#333;font-size:17px;text-decoration: none;text-decoration: none;">Toys</a>
+            </div>
+        </div>
+
+        <a href="about.html" style="display:block;padding:18px 0;font-size:20px;color:#000;text-decoration:none;border-bottom:1px solid #eee;">ABOUT</a>
+        <a href="contact.html" style="display:block;padding:18px 0;font-size:20px;color:#000;text-decoration:none;">CONTACT</a>
+    </div>
+</div>
+
+
+
+
+
+
+
+    <!-- SHIRTS SECTION -->
+
+    <div class="container">
+        <h2 class="section-title">Men's Premium Shirts</h2>
+        <div class="shirts-grid" id="shirtsGrid">
+            <!-- JS se fill hoga -->
+        </div>
+    </div>
+
+
+
+
+
+
+<!-- T-SHIRTS SECTION - SHIRTS KE BILKUL NEECHE PASTE KARNA -->
+
+<section class="container" id="tshirtsSection" style="display:none; padding:140px 5% 100px;">
+    <h2 class="section-title">Men's Casual T-Shirts</h2>
+    <div class="shirts-grid" id="tshirtsGrid">
+       
+    </div>
+</section>
+
+
+    <script>
+
+
+
+
+
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+
+    // Agar mobile-menu nahi bana toh bana do (tere old code mein shayad nahi hai)
+    if (!mobileMenu) {
+        const menu = document.createElement('div');
+        menu.className = 'mobile-menu';
+        menu.innerHTML = `
+            <div style="padding:20px;">
+                <a href="index.html" style="display:block;padding:15px 0;font-size:18px;color:#000;text-decoration:none;">HOME</a>
+                <a href="products.html?id=shirts" style="display:block;padding:15px 0;font-size:18px;color:#000;text-decoration:none;">Shirts</a>
+                <a href="products.html?id=tshirts" style="display:block;padding:15px 0;font-size:18px;color:#000;text-decoration:none;">T-Shirts</a>
+                <a href="#" style="display:block;padding:15px 0;font-size:18px;color:#000;text-decoration:none;">Jackets</a>
+                <a href="#" style="display:block;padding:15px 0;font-size:18px;color:#000;text-decoration:none;">Jeans</a>
+            </div>
+        `;
+        document.body.appendChild(menu);
+    }
+
+    // Hamburger click pe menu open/close
+    hamburger.addEventListener('click', () => {
+        document.querySelector('.mobile-menu').classList.toggle('active');
+    });
+
+    // Bahar click kare toh band ho jaye
+    document.addEventListener('click', (e) => {
+        if (!hamburger.contains(e.target) && !document.querySelector('.mobile-menu').contains(e.target)) {
+            document.querySelector('.mobile-menu').classList.remove('active');
+        }
+    });
+
+
+
+
+
+
+        // 8 Premium Shirts
+        const shirts = [
+            {id:"nuon-brown",   brand:"NUON",   name:"Brown Checks Relaxed-Fit Cotton Shirt",   price:"₹1,499", img:"shirts1.webp"},
+
+            {id:"nuon-black",   brand:"NUON",   name:"Black Checkered Cotton Shirt",            price:"₹1,499", img:"shirts2.webp"},
+
+            {id:"nuon-grey",    brand:"NUON",   name:"Grey & White Checks Shirt",               price:"₹1,499", img:"shirts3.webp"},
+
+            {id:"roadster-white",brand:"ROADSTER",name:"White Slim Fit Oxford Shirt",          price:"₹1,299", img:"shirts4.webp"},
+
+            {id:"peter-blue",   brand:"PETER ENGLAND",name:"Sky Blue Formal Shirt",             price:"₹1,799", img:"shirts5.webp"},
+
+            {id:"allen-navy",brand:"ALLEN SOLLY",name:"Navy Striped Premium Shirt",         price:"₹2,199", img:"shirts6.webp"},
+
+            {id:"hrx-printed",  brand:"HRX",    name:"Printed Casual Half Sleeve Shirt",        price:"₹999",   img:"shirts7.webp"},
+
+            {id:"wrogn-maroon", brand:"WROGN",  name:"Maroon & Black Checks Shirt",             price:"₹1,699", img:"shirts8.webp"}
+        ];
+
+
+
+
+
+        // const grid = document.getElementById('shirtsGrid');
+        // shirts.forEach(s => {
+        //     grid.innerHTML += `
+        //         <a href="product.html?id=${s.id}">
+        //             <div class="shirt-card">
+        //                 <div class="badge">NEW</div>
+        //                 <img src="${s.img}" alt="${s.name}">
+        //                 <div class="shirt-info">
+        //                     <p class="brand">${s.brand}</p>
+        //                     <p class="name">${s.name}</p>
+        //                     <p class="price">${s.price}</p>
+        //                 </div>
+        //             </div>
+        //         </a>
+        //     `;
+        
+        // });
+        const grid = document.getElementById('shirtsGrid');
+shirts.forEach(s => {
+    grid.innerHTML += `
+        <a href="product.html?id=${s.id}" class="product-link">
+            <div class="shirt-card">
+                <div class="badge">NEW</div>
+                <img src="${s.img}" alt="${s.name}">
+                <div class="shirt-info">
+                    <p class="brand">${s.brand}</p>
+                    <p class="name">${s.name}</p>
+                    <p class="price">${s.price}</p>
+                    
+                    <!-- YE ADD TO CART BUTTON ADD KAR DE -->
+                    <button class="add-to-cart-btn"
+                            data-id="${s.id}"
+                            data-name="${s.name}"
+                            data-price="${s.price}"
+                            data-img="${s.img}">
+                        ADD TO CART
+                    </button>
+                </div>
+            </div>
+        </a>
+    `;
+});
+    
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+
+    // Agar ?id=tshirts ya ?id=jeans hai toh shirts ko replace kar do
+    if (id === "tshirts" || id === "jeans") {
+        const grid = document.getElementById('shirtsGrid');
+        grid.innerHTML = ""; // pehle shirts hata do
+
+        // Title change kar do
+        const title = document.querySelector('.section-title');
+        if (id === "tshirts") title.textContent = "Men's Casual T-Shirts";
+        if (id === "jeans") title.textContent = "Men's Premium Jeans";
+
+        // Products data
+        const products = id === "tshirts" ? [
+            {id:"hrx-black", brand:"HRX", name:"Black Oversized Cotton T-Shirt", price:"₹799", img:"img/Tshirt1.webp"},
+            {id:"roadster-grey", brand:"ROADSTER", name:"Grey Solid Round Neck T-Shirt", price:"₹599", img:"img/Tshirt2.webp"},
+            {id:"wrogn-white", brand:"WROGN", name:"White Graphic Printed T-Shirt", price:"₹999", img:"img/Tshirt3.webp"},
+            {id:"uspa-navy", brand:"U.S. POLO", name:"Navy Blue Polo T-Shirt", price:"₹1,499", img:"img/Tshirt4.webp"},
+            {id:"levis-red", brand:"LEVI'S", name:"Red Printed Crew Neck T-Shirt", price:"₹1,299", img:"img/Tshirt5.webp"},
+            {id:"puma-black", brand:"PUMA", name:"Black Logo Sports T-Shirt", price:"₹899", img:"img/Tshirt6.webp"},
+            {id:"jack-olive", brand:"JACK & JONES", name:"Olive Green Henley T-Shirt", price:"₹1,199", img:"img/Tshirt7.webp"},
+            {id:"being-blue", brand:"BEING HUMAN", name:"Blue Slim Fit T-Shirt", price:"₹1,099", img:"img/Tshirt8.webp"}
+        ] :
+        
+
+        [ // jeans
+            {id:"roadster-blue", brand:"ROADSTER", name:"Men Blue Slim Fit Jeans", price:"₹1,299", img:"jeans1.webp"},
+
+            {id:"levis-511", brand:"LEVI'S", name:"511 Slim Fit Dark Wash Jeans", price:"₹2,599", img:"jeans2.webp"},
+
+            {id:"pepe-black", brand:"PEPE JEANS", name:"Men Black Skinny Fit Jeans", price:"₹1,999", img:"jeans3.webp"},
+
+            {id:"wrangler-grey", brand:"WRANGLER", name:"Men Grey Regular Fit Jeans", price:"₹1,799", img:"jeans4.webp"},
+
+            {id:"spyker-distress", brand:"SPYKAR", name:"Men Blue Distressed Jeans", price:"₹1,599", img:"jeans5.webp"},
+
+            {id:"killer-navy", brand:"KILLER", name:"Men Navy Blue Carrot Fit Jeans", price:"₹1,499", img:"jeans6.webp"},
+
+            {id:"jacknjones-wash", brand:"JACK & JONES", name:"Men Light Wash Slim Jeans", price:"₹2,199", img:"jeans7.webp"},
+
+            {id:"uspa-dark", brand:"U.S. POLO", name:"Men Dark Blue Original Jeans", price:"₹2,799", img:"jeans8.webp"}
+        ];
+
+       
+        products.forEach(p => {
+            grid.innerHTML += `
+                <a href="product.html?id=${p.id}">
+                    <div class="shirt-card">
+                        <div class="badge">NEW</div>
+                        <img src="${p.img}" alt="${p.name}">
+                        <div class="shirt-info">
+                            <p class="brand">${p.brand}</p>
+                            <p class="name">${p.name}</p>
+                             <p class="price">${p.price}</p>
+
+
+<!-- YE ADD TO CART BUTTON ADD KAR DIYA -->
+                            <button class="add-to-cart-btn"
+                                    data-id="${p.id}"
+                                    data-name="${p.name}"
+                                    data-price="${p.price}"
+                                    data-img="${p.img}">
+                                ADD TO CART
+                            </button>
+
+
+
+                        </div>
+                    </div>
+                </a>
+            `;
+        });
+    }
+});
+
+
+
+
+
+
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ==================== NEW ARRIVAL SLIDER (8 PRODUCTS KE NEECHE AAYEGA) ==================== -->
+<section class="new-arrival-section">
+    <div class="section-header">
+        <h2>NEW ARRIVAL</h2>
+        <div class="slider-arrows">
+            <button class="prev-btn">←</button>
+            <button class="next-btn">→</button>
+        </div>
+    </div>
+
+    <div class="new-arrival-slider" id="newArrivalSlider">
+        <!-- JS yahan 10 products automatically daal dega -->
+
+    </div>
+</section>
+
+<style>
+
+.new-arrival-section {
+    padding: 100px 5% 80px;
+    background: #0f0f0f;
+    color: #fff;
+    margin-top: 30px;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+.section-header h2 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+.slider-arrows button {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+.slider-arrows button:hover {
+    background: #fff;
+    color: #000;
+}
+.new-arrival-slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 24px;
+    padding: 10px 0 30px;
+    scrollbar-width: none;
+}
+.new-arrival-slider::-webkit-scrollbar { display: none; }
+.arrival-card {
+    min-width: 290px;
+    background: #111;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s ease;
+}
+.arrival-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(255,255,255,0.15);
+}
+.arrival-card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+.arrival-card .brand {
+    padding: 16px 18px 4px;
+    font-size: 13px;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+.arrival-card .name {
+    padding: 0 18px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.arrival-card .price {
+    padding: 10px 18px 20px;
+    font-size: 20px;
+    font-weight: 700;
+}
+.new-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #000;
+    color: #fff;
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border-radius: 4px;
+}
+@media (max-width: 768px) {
+    .arrival-card { min-width: 260px; }
+    .section-header h2 { font-size: 28px; color: white; }
+}
+</style>
+  
+  
+  <script>
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const slider = document.getElementById("newArrivalSlider");
+    const urlParams = new URLSearchParams(window.location.search);
+    const cat = urlParams.get('id') || 'shirts';
+
+    const newArrivals = {
+        shirts: [
+            {id:"nuon-brown", img:"shirts1.webp", brand:"NUON", name:"Brown Checks Relaxed Shirt", price:"₹1,499"},
+            {id:"nuon-black", img:"shirts2.webp", brand:"NUON", name:"Black Checkered Shirt", price:"₹1,499"},
+            {id:"nuon-grey", img:"shirts3.webp", brand:"NUON", name:"Grey & White Checks", price:"₹1,499"},
+            {id:"roadster-white", img:"shirts4.webp", brand:"ROADSTER", name:"White Oxford Shirt", price:"₹1,299"},
+            {id:"peter-blue", img:"shirts5.webp", brand:"PETER ENGLAND", name:"Sky Blue Formal", price:"₹1,799"},
+            {id:"allen-navy", img:"shirts6.webp", brand:"ALLEN SOLLY", name:"Navy Striped Premium", price:"₹2,199"},
+            {id:"hrx-printed", img:"shirts7.webp", brand:"HRX", name:"Printed Casual Shirt", price:"₹999"},
+            {id:"wrogn-maroon", img:"shirts8.webp", brand:"WROGN", name:"Maroon & Black Checks", price:"₹1,699"},
+            {id:"nuon-brown", img:"shirts1.webp", brand:"NUON", name:"Limited Edition Brown", price:"₹1,699"},
+            {id:"roadster-white", img:"shirts4.webp", brand:"ROADSTER", name:"Premium White Slim", price:"₹1,499"}
+        ],
+
+
+        tshirts: [
+            {id:"hrx-black", img:"img/Tshirt1.webp", brand:"HRX", name:"Black Oversized Cotton", price:"₹799"},
+            {id:"roadster-grey", img:"img/Tshirt2.webp", brand:"ROADSTER", name:"Grey Melange Solid", price:"₹599"},
+            {id:"wrogn-white", img:"img/Tshirt3.webp", brand:"WROGN", name:"White Graphic Print", price:"₹999"},
+            {id:"uspa-navy", img:"img/Tshirt4.webp", brand:"U.S. POLO", name:"Navy Polo Classic", price:"₹1,499"},
+            {id:"levis-red", img:"img/Tshirt5.webp", brand:"LEVI'S", name:"Red Logo Printed", price:"₹1,299"},
+            {id:"puma-black", img:"img/Tshirt6.webp", brand:"PUMA", name:"Black Dry-Fit Sports", price:"₹899"},
+            {id:"jack-olive", img:"img/Tshirt7.webp", brand:"JACK & JONES", name:"Olive Henley Slim", price:"₹1,199"},
+            {id:"being-blue", img:"img/Tshirt8.webp", brand:"BEING HUMAN", name:"Blue Slim Fit", price:"₹1,099"},
+            {id:"hrx-black", img:"img/Tshirt1.webp", brand:"HRX", name:"Black Premium Drop", price:"₹899"},
+            {id:"wrogn-white", img:"img/Tshirt3.webp", brand:"WROGN", name:"White Limited Edition", price:"₹1,199"}
+        ],
+        jeans: [
+            {id:"roadster-blue", img:"jeans1.webp", brand:"ROADSTER", name:"Blue Slim Stretch", price:"₹1,299"},
+            {id:"levis-511", img:"jeans2.webp", brand:"LEVI'S", name:"511 Dark Wash", price:"₹2,599"},
+            {id:"pepe-black", img:"jeans3.webp", brand:"PEPE JEANS", name:"Black Skinny Fit", price:"₹1,999"},
+            {id:"wrangler-grey", img:"jeans4.webp", brand:"WRANGLER", name:"Grey Comfort Fit", price:"₹1,799"},
+            {id:"spyker-distress", img:"jeans5.webp", brand:"SPYKAR", name:"Blue Distressed", price:"₹1,599"},
+            {id:"killer-navy", img:"jeans6.webp", brand:"KILLER", name:"Navy Carrot Fit", price:"₹1,499"},
+            {id:"jacknjones-wash", img:"jeans7.webp", brand:"JACK & JONES", name:"Light Wash Slim", price:"₹2,199"},
+            {id:"uspa-dark", img:"jeans8.webp", brand:"U.S. POLO", name:"Dark Original Jeans", price:"₹2,799"},
+            {id:"roadster-blue", img:"jeans1.webp", brand:"ROADSTER", name:"Premium Stretch Blue", price:"₹1,499"},
+            {id:"pepe-black", img:"jeans3.webp", brand:"PEPE JEANS", name:"Black Premium Skinny", price:"₹2,199"}
+        ]
+    };
+
+    const products = newArrivals[cat] || newArrivals.shirts;
+
+   
+
+    slider.innerHTML = products.map(p => `
+    <div class="arrival-card-wrapper">
+        <a href="product.html?id=${p.id}" class="arrival-link">
+            <div class="arrival-card">
+                <img src="${p.img}" alt="${p.name}">
+                <div class="arrival-info">
+                    <p class="brand">${p.brand}</p>
+                    <p class="name">${p.name}</p>
+                    <p class="price">${p.price}</p>
+                    
+                    <!-- YE BUTTON ADD KAR DE -->
+                    <button class="add-to-cart-btn"
+                            data-id="${p.id}"
+                            data-name="${p.name}"
+                            data-price="${p.price}"
+                            data-img="${p.img}">
+                        ADD TO CART
+                    </button>
+                    
+                </div>
+            </div>
+        </a>
+    </div>
+`).join('');
+
+   
+    document.querySelector('.next-btn').onclick = () => slider.scrollBy({left: 320, behavior: 'smooth'});
+    document.querySelector('.prev-btn').onclick = () => slider.scrollBy({left: -320, behavior: 'smooth'});
+});
+</script>
+
+<!-- EXTRA CSS – PURA CARD CLICKABLE BANANE KE LIYE (ZAROORI HAI) -->
+<style>
+.arrival-card-wrapper {
+    cursor: pointer;
+}
+.arrival-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+.arrival-card {
+    pointer-events: none; /* andar ke elements click na karein */
+}
+
+
+.arrival-info {
+    padding: 16px 18px 20px;
+    position: relative;
+
+}
+.add-to-cart-btn {
+    margin: 12px 0 0;
+    padding: 12px;
+    width: 100%;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.add-to-cart-btn:hover {
+    background: #333;
+}
+
+
+
+
+
+
+
+/* ULTIMATE MOBILE FIX – YE DAALTE HI SAB DIKH JAYEGA */
+@media (max-width: 768px) {
+    .arrival-card,
+    .arrival-card * {
+        min-height: unset !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        flex: none !important;
+    }
+    
+    .arrival-info {
+        display: block !important;
+        padding: 18px 16px !important;
+        background: #111 !important;
+    }
+    
+    .add-to-cart-btn {
+        display: block !important;
+        margin-top: 15px !important;
+    }
+}
+
+
+
+
+
+
+</style>
+
+
+
+
+</script>
+<!-- ==================== NEW ARRIVAL SLIDER KHATAM ==================== -->
+
+
+
+
+
+
+
+
+
+
+
+<!-- PREMIUM DARK FOOTER - GLAMORA (har page pe dikhega) -->
+<footer class="glamora-footer">
+    <div class="footer-container">
+        <!-- Column 1 -->
+        <div class="footer-col">
+            <h4>MAY WE HELP YOU?</h4>
+            <ul>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">My Order</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Email Unsubscribe</a></li>
+                <li><a href="#">Sitemap</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h4>THE COMPANY</h4>
+            <ul>
+                <li><a href="#">About GLAMORA</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Legal</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+                <li><a href="#">Cookie Settings</a></li>
+                <li><a href="#">Corporate Information</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h4>STORE LOCATOR</h4>
+            <div class="locator">
+                <a href="#" class="locator-link">Country/Region, City <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="newsletter">
+                <h4>SIGN UP FOR GLAMORA UPDATES</h4>
+                <p>By entering your email address below, you consent to receiving our newsletter with access to our latest collections, events and initiatives. More details on this are provided in our <a href="#">Privacy Policy</a>.</p>
+                <div class="email-input">
+                    <input type="email" placeholder="Email">
+                    <button><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="country">
+                <h4>COUNTRY/REGION</h4>
+                <p><u>India</u></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-container">
+            <div class="brand-name">GLAMORA</div>
+            <div class="copyright">© 2025 GLAMORA. All rights reserved.</div>
+        </div>
+    </div>
+</footer>
+
+<!-- FOOTER CSS (head mein ya style tag mein daal de) -->
+<style>
+.glamora-footer {
+    background: #000;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    padding: 80px 5% 0;
+    margin-top:50px;
+
+}
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid #333;
+}
+.footer-col h4 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    opacity: 0.8;
+}
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-col ul li {
+    margin-bottom: 14px;
+}
+.footer-col ul li a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.footer-col ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+.locator-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.newsletter h4 { margin: 40px 0 15px; font-size: 13px; letter-spacing: 2px; }
+.newsletter p { font-size: 13px; line-height: 1.6; opacity: 0.8; margin-bottom: 20px; }
+.email-input {
+    display: flex;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 10px;
+    width: 100%;
+    max-width: 380px;
+}
+.email-input input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    flex: 1;
+    font-size: 15px;
+}
+.email-input button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.country h4 { margin: 50px 0 10px; font-size: 13px; letter-spacing: 2px; }
+.country p { font-size: 14px; }
+
+/* Bottom Bar */
+.footer-bottom {
+    background: #000;
+    padding: 30px 5%;
+    text-align: center;
+    border-top: 1px solid #333;
+}
+.footer-bottom-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.copyright {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 968px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .footer-bottom-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .brand-name { font-size: 28px; }
+}
+@media (max-width: 600px) {
+    .glamora-footer { padding: 60px 5% 0; }
+    .footer-col h4 { font-size: 12px; }
+    .email-input { max-width: 100%; }
+}
+/* Privacy Policy ka blue color hatao – bilkul white kar do */
+.newsletter p a,
+.footer-col a[href*="Privacy"] {
+    color: #fff !important;
+    text-decoration: underline !important;
+}
+
+/* Hover pe bhi white rahe */
+.newsletter p a:hover,
+.footer-col a:hover {
+    color: #fff !important;
+    opacity: 0.8;
+}
+
+</style>
+
+
+
+
+<script>
+let cart = JSON.parse(localStorage.getItem("glamora_cart") || "[]");
+
+function updateCount() {
+    const total = cart.reduce((s, i) => s + i.qty, 0);
+    document.querySelectorAll("#cartCount, #cartCountMobile, .cart-count").forEach(b => {
+        if (total > 0) {
+            b.textContent = total;
+            b.style.display = "flex";
+        } else {
+            b.style.display = "none";
+        }
+    });
+}
+
+
+
+// Direct button click listener (sabse powerful)
+document.addEventListener("click", function(e) {
+    if (e.target.classList.contains("add-to-cart-btn") || e.target.closest(".add-to-cart-btn")) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const btn = e.target.closest(".add-to-cart-btn");
+        const item = {
+            id: btn.dataset.id,
+            name: btn.dataset.name,
+            price: btn.dataset.price,
+            img: btn.dataset.img,
+            qty: 1
+        };
+
+        const existing = cart.find(x => x.id === item.id);
+        if (existing) existing.qty++;
+        else cart.push(item);
+
+        localStorage.setItem("glamora_cart", JSON.stringify(cart));
+        updateCount();
+
+        // Toast
+        const t = document.createElement("div");
+        t.textContent = "✓ Added to cart!";
+        t.style.cssText = "position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:16px 40px;border-radius:50px;z-index:99999;font-weight:600;";
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2000);
+    }
+});
+
+updateCount(); // page load pe
+</script>
+
+
+
+<script src="cart.js"></script>
+
+</body>
+</html>

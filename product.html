@@ -1,0 +1,1058 @@
+
+<script>
+    // Sirf tab redirect karo jab URL mein "jacket.html" ya koi aur page hai AUR user ne refresh kiya ho
+    const currentPage = window.location.pathname.split('/').pop(); // sirf last part le (jacket.html)
+    if (currentPage && currentPage !== 'index.html' && currentPage !== '') {
+        // Pehli baar page load hone pe dikhao (direct link se)
+        // Lekin agar refresh kiya toh home pe bhej do
+        if (performance.navigation.type === 1) {  // 1 = refresh
+            window.location.replace('index.html');
+        }
+    }
+    </script>
+
+
+
+
+
+<style>
+    html, body { height: 100%; margin: 0; padding: 0; overflow-x: hidden; }
+    body { display: flex; flex-direction: column; }  html {
+  scroll-behavior: smooth;
+}
+    .container { flex: 1; }
+</style>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product - GLAMORA</title>
+
+   
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* =============== RESET & BASE =============== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* =============== NAVBAR =============== */
+        /* .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            z-index: 1000;
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .nav-right i {
+            font-size: 22px;
+            margin-left: 26px;
+            cursor: pointer;
+            color: #000;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-right i:hover {
+            transform: scale(1.2);
+        } */.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #fff;
+    z-index: 1000;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #000;
+    text-decoration: none;
+}
+
+.nav-right i {
+    font-size: 22px;
+    margin-left: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-right i:hover {
+    opacity: 0.7;
+}
+
+
+
+
+
+
+
+/* ADD TO BAG BUTTON – SABSE MAST LOOK */
+.add-btn {
+    width: 100%;
+    padding: 18px;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    text-transform: uppercase;
+    margin-top: 20px;
+}
+
+.add-btn:hover {
+    background: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.add-btn:active {
+    transform: translateY(0);
+}
+
+/* Mobile ke liye thoda chhota kar de */
+@media (max-width: 480px) {
+    .add-btn {
+        padding: 16px;
+        font-size: 17px;
+    }
+}
+
+/* Agar button ke saath "BUY NOW" bhi hai toh dono saath mein mast lagenge */
+.buy-now-btn {
+    background: #ff3f6c;
+    margin-left: 10px;
+}
+
+.buy-now-btn:hover {
+    background: #e0335a;
+}
+
+
+
+
+
+
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .nav-right i { margin-left: 18px; font-size: 20px; }
+    .logo { font-size: 24px; }
+}
+
+
+
+        /* =============== BACK BUTTON =============== */
+        .back-btn {
+            position: fixed;
+            top: 100px;
+            left: 30px;
+            background: #000;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #333;
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .back-btn {
+                top: 90px;
+                left: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+
+        /* =============== SEARCH OVERLAY =============== */
+        .search-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .search-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .close-search {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            font-size: 44px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .search-box input {
+            width: 90%;
+            max-width: 700px;
+            padding: 24px 40px;
+            font-size: 26px;
+            border: none;
+            border-radius: 50px;
+            outline: none;
+        }
+
+        /* =============== MAIN PRODUCT LAYOUT =============== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 130px 5% 120px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .product-image img {
+            width: 90%;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            margin-left: 40px;
+        }
+
+        .info h1 {
+            font-size: 34px;
+            font-weight: 600;
+            margin: 20px 0 12px;
+            color: #000;
+            line-height: 1.3;
+        }
+
+        .brand {
+            font-size: 15px;
+            color: #666;
+            letter-spacing: 1.8px;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .mrp {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 12px;
+        }
+
+        .tax {
+            font-size: 14px;
+            color: #555;
+            margin: 10px 0 32px;
+        }
+
+        .sizes {
+            display: flex;
+            gap: 14px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .size-btn {
+            padding: 12px 22px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .size-btn:hover,
+        .size-btn.active {
+            border-color: #000;
+            background: #000;
+            color: #fff;
+        }
+
+        .add-btn {
+            background: #000;
+            color: #fff;
+            padding: 18px 0;
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #222;
+            transform: translateY(-3px);
+        }
+
+
+        .benefits {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
+    font-size: 14.5px;
+    color: #444;
+    text-align: center;
+}
+
+.benefit {
+    flex: 1;
+}
+
+.benefit i {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+    color: #000;
+}
+
+.benefit span {
+    display: block;
+    font-weight: 500;
+}
+
+
+        /* =============== RESPONSIVE =============== */
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                padding-top: 110px;
+            }
+            .info h1 { font-size: 28px; }
+
+
+        }
+
+        @media (max-width: 768px) {
+            .product-image img{
+                margin-right: 50px;
+            }
+        }
+
+
+
+       
+    </style>
+</head>
+<body>
+    <a href="product.html?id=nuon-brown">Brown Shirt</a>
+
+
+
+    
+    <div class="back-btn" onclick="history.back()">
+        <i class="fas fa-arrow-left"></i>
+    </div>
+<!-- 
+    <nav class="navbar">
+        <a href="jacket.html" class="logo">GLAMORA</a>
+        <div class="nav-right">
+            <i class="fas fa-search" id="openSearch"></i>
+            <i class="far fa-heart"></i>
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </nav> 
+    </nav> -->
+    <nav class="navbar">
+    <a href="index.html" class="logo">GLAMORA</a>
+
+    <div class="nav-right">
+        <i class="fas fa-search" id="openSearch" style="cursor:pointer;"></i>
+        
+        <i class="far fa-heart" style="cursor:pointer;" title="Wishlist"></i>
+        
+        <!-- CART WITH COUNT -->
+        <a href="cart.html" style="position:relative; display:inline-block; color:#000; text-decoration:none;">
+            <i class="fas fa-shopping-bag" style="font-size:22px; cursor:pointer;"></i>
+            <span id="cartCountProductPage" style="
+                position:absolute; 
+                top:-10px; 
+                right:-10px; 
+                background:#e74c3c; 
+                color:#fff; 
+                font-size:12px; 
+                font-weight:bold; 
+                min-width:20px; 
+                height:20px; 
+                border-radius:50%; 
+                display:none; 
+                align-items:center; 
+                justify-content:center;
+                border:2px solid #fff;
+                padding:0 5px;
+            ">0</span>
+        </a>
+    </div>
+</nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="close-search" id="closeSearch">×</div>
+        <div class="search-box">
+            <input type="text" placeholder="Search for products, brands and more..." autofocus>
+        </div>
+    </div>
+
+    <!-- Product Layout -->
+    <div class="container">
+        <div class="product-image">
+            <img id="mainImg" src="" alt="Product">
+        </div>
+
+        <div class="info">
+            <p class="brand" id="brand"></p>
+            <h1 id="name"></h1>
+            <div class="price" id="price"></div>
+            <p class="tax">MRP incl. of all taxes</p>
+
+            <div class="sizes">
+                <div class="size-btn active">S</div>
+                <div class="size-btn">M</div>
+                <div class="size-btn">L</div>
+                <div class="size-btn">XL</div>
+                <div class="size-btn">XXL</div>
+            </div>
+
+            <!-- <button class="add-btn">ADD TO BAG</button> -->
+             <button class="add-btn" 
+        id="addToBagBtn"
+        data-id=""
+        data-name=""
+        data-price=""
+        data-img="">
+    ADD TO BAG
+</button>
+
+           
+
+
+    <div class="benefits">
+        <div class="benefit">
+            <i class="fas fa-truck"></i>
+            <span>Free Shipping</span>
+        </div>
+        <div class="benefit">
+            <i class="fas fa-box-open"></i>
+            <span>Easy Returns</span>
+        </div>
+        <div class="benefit">
+            <i class="fas fa-tshirt"></i>
+            <span>Fresh Fashion</span>
+        </div>
+    </div>
+
+    <script>
+
+
+
+        const products = {
+    // Winter Section ke 8 Products (tere purane wale)
+    "mustard-jacket": {
+        brand: "ASCOT",
+        name: "Ascot Mustard Knitted Relaxed-Fit Jacket",
+        price: "₹1,999",
+        mrp: "3,999",
+        img: "jacket1.webp"
+    },
+    "wine-jacket": {
+        brand: "ASCOT",
+        name: "Ascot Wine Relaxed-Fit Suede Jacket",
+        price: "₹2,299",
+        mrp: "4,999",
+        img: "jacket 2.webp"
+    },
+    "wine-sweater": {
+        brand: "ASCOT",
+        name: "Ascot Wine Knit-Textured Sweater",
+        price: "₹1,593",
+        mrp: "2,999",
+        img: "jackets3.webp"
+    },
+    "grey-jacket": {
+        brand: "ASCOT",
+        name: "Ascot Light Grey Suede Jacket",
+        price: "₹2,299",
+        mrp: "4,999",
+        img: "jacket4.webp"
+    },
+    "navy-coat": {
+        brand: "ASCOT",
+        name: "Ascot Navy Wool-Blend Overcoat",
+        price: "₹4,999",
+        mrp: "9,999",
+        img: "jacket img5.webp"
+    },
+    "olive-puffer": {
+        brand: "ASCOT",
+        name: "Ascot Olive Green Puffer Jacket",
+        price: "₹3,299",
+        mrp: "6,999",
+        img: "jacket img 6.webp"
+    },
+    "charcoal-sweater": {
+        brand: "ASCOT",
+        name: "Ascot Charcoal Merino Sweater",
+        price: "₹2,199",
+        mrp: "4,499",
+        img: "jacket img7.webp"
+    },
+    "camel-coat": {
+        brand: "ASCOT",
+        name: "Ascot Camel Double-Breasted Coat",
+        price: "₹5,999",
+        mrp: "11,999",
+        img: "jacket img 8.webp"
+    },
+
+
+
+
+
+
+
+    // ──────── 8 SHIRTS (tera design match) ────────
+    "nuon-brown": {
+        brand: "NUON",
+        name: "Men Brown Checks Relaxed Fit Cotton Shirt",
+        price: "₹1,499",
+        mrp: "2,999",
+        img: "shirts1.webp"
+    },
+    "nuon-black": {
+        brand: "NUON",
+        name: "Men Black Checkered Cotton Shirt",
+        price: "₹1,499",
+        mrp: "2,999",
+        img: "shirts2.webp"
+    },
+    "nuon-grey": {
+        brand: "NUON",
+        name: "Men Grey & White Checks Shirt",
+        price: "₹1,499",
+        mrp: "2,999",
+        img: "shirts3.webp"
+    },
+    "roadster-white": {
+        brand: "ROADSTER",
+        name: "Men White Slim Fit Oxford Shirt",
+        price: "₹1,299",
+        mrp: "2,499",
+        img: "shirts4.webp"
+    },
+    "peter-blue": {
+        brand: "PETER ENGLAND",
+        name: "Men Sky Blue Solid Formal Shirt",
+        price: "₹1,799",
+        mrp: "2,999",
+        img: "shirts5.webp"
+    },
+    "allen-navy": {
+        brand: "ALLEN SOLLY",
+        name: "Men Navy Blue Striped Premium Shirt",
+        price: "₹2,199",
+        mrp: "3,499",
+        img: "shirts6.webp"
+    },
+    "hrx-printed": {
+        brand: "HRX",
+        name: "Men Multicolor Printed Casual Shirt",
+        price: "₹999",
+        mrp: "1,999",
+        img: "shirts7.webp"
+    },
+    "wrogn-maroon": {
+        brand: "WROGN",
+        name: "Men Maroon & Black Checks Slim Fit Shirt",
+        price: "₹1,699",
+        mrp: "2,999",
+        img: "shirts8.webp"
+    },
+
+
+
+    // ──────── T-SHIRTS (8 PREMIUM PRODUCTS) ────────
+    "hrx-black": {
+        brand: "HRX",
+        name: "Men Black Oversized Fit Cotton T-shirt",
+        price: "₹799",
+        mrp: "1,599",
+        discount: "50% OFF",
+        img: "img/Tshirt1.webp",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+    },
+    "roadster-grey": {
+        brand: "ROADSTER",
+        name: "Men Grey Melange Solid Round Neck T-shirt",
+        price: "₹599",
+        mrp: "1,199",
+        discount: "50% OFF",
+        img: "img/Tshirt2.webp",
+        sizes: ["S", "M", "L", "XL"]
+    },
+    "wrogn-white": {
+        brand: "WROGN",
+        name: "Men White Graphic Printed Crew Neck T-shirt",
+        price: "₹999",
+        mrp: "1,999",
+        discount: "50% OFF",
+        img: "img/Tshirt3.webp",
+        sizes: ["M", "L", "XL", "XXL"]
+    },
+    "uspa-navy": {
+        brand: "U.S. POLO ASSN.",
+        name: "Men Navy Blue Solid Polo Collar T-shirt",
+        price: "₹1,499",
+        mrp: "2,499",
+        discount: "40% OFF",
+        img: "img/Tshirt4.webp",
+        sizes: ["38", "40", "42", "44"]
+    },
+    "levis-red": {
+        brand: "LEVI'S",
+        name: "Men Red Brand Print Crew Neck T-shirt",
+        price: "₹1,299",
+        mrp: "2,199",
+        discount: "41% OFF",
+        img: "img/Tshirt.webp",
+        sizes: ["S", "M", "L", "XL"]
+    },
+    "puma-black": {
+        brand: "PUMA",
+        name: "Men Black Logo Printed Sports T-shirt",
+        price: "₹899",
+        mrp: "1,799",
+        discount: "50% OFF",
+        img: "img/Tshirt6.webp",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+    },
+    "jack-olive": {
+        brand: "JACK & JONES",
+        name: "Men Olive Green Henley Neck T-shirt",
+        price: "₹1,199",
+        mrp: "2,399",
+        discount: "50% OFF",
+        img: "img/Tshirt7.webp",
+        sizes: ["S", "M", "L", "XL"]
+    },
+    "being-blue": {
+        brand: "BEING HUMAN",
+        name: "Men Blue Slim Fit Crew Neck T-shirt",
+        price: "₹1,099",
+        mrp: "1,999",
+        discount: "45% OFF",
+        img: "img/Tshirt8.webp",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+    },
+
+
+
+// ─────────── JEANS FULL INFO (8 premium jeans) ───────────
+"roadster-blue": {
+    brand: "ROADSTER",
+    name: "Men Blue Slim Fit Stretchable Jeans",
+    price: "₹1,299",
+    mrp: "₹2,599",
+    discount: "50% OFF",
+    img: "jeans1.webp",
+    sizes: ["30", "32", "34", "36", "38"]
+},
+"levis-511": {
+    brand: "LEVI'S",
+    name: "511 Men Slim Fit Dark Wash Stretchable Jeans",
+    price: "₹2,599",
+    mrp: "₹4,999",
+    discount: "48% OFF",
+    img: "jeans2.webp",
+    sizes: ["30", "32", "34", "36", "38"]
+},
+"pepe-black": {
+    brand: "PEPE JEANS",
+    name: "Men Black Skinny Fit Mid-Rise Clean Look Jeans",
+    price: "₹1,999",
+    mrp: "₹3,999",
+    discount: "50% OFF",
+    img: "jeans3.webp",
+    sizes: ["30", "32", "34", "36"]
+},
+"wrangler-grey": {
+    brand: "WRANGLER",
+    name: "Men Grey Regular Fit Comfort Stretch Jeans",
+    price: "₹1,799",
+    mrp: "₹3,499",
+    discount: "48% OFF",
+    img: "jeans4.webp",
+    sizes: ["32", "34", "36", "38"]
+},
+"spyker-distress": {
+    brand: "SPYKAR",
+    name: "Men Blue Heavy Distressed Slim Fit Jeans",
+    price: "₹1,599",
+    mrp: "₹3,199",
+    discount: "50% OFF",
+    img: "jeans5.webp",
+    sizes: ["30", "32", "34", "36"]
+},
+"killer-navy": {
+    brand: "KILLER",
+    name: "Men Navy Blue Carrot Fit Stretch Jeans",
+    price: "₹1,499",
+    mrp: "₹2,999",
+    discount: "50% OFF",
+    img: "jeans6.webp",
+    sizes: ["30", "32", "34", "36"]
+},
+"jacknjones-wash": {
+    brand: "JACK & JONES",
+    name: "Men Light Blue Washed Slim Fit Jeans",
+    price: "₹2,199",
+    mrp: "₹4,399",
+    discount: "50% OFF",
+    img: "jeans7.webp",
+    sizes: ["30", "32", "34", "36"]
+},
+"uspa-dark": {
+    brand: "U.S. POLO ASSN.",
+    name: "Men Dark Blue Original Straight Fit Jeans",
+    price: "₹2,799",
+    mrp: "₹5,299",
+    discount: "47% OFF",
+    img: "jeans8.webp",
+    sizes: ["32", "34", "36", "38", "40"]
+},
+
+
+
+
+
+
+
+
+
+    // NEW ARRIVALS PRODUCTS (ab yeh bhi chalenge!)
+    "new-roadster": { brand: "ROADSTER", name: "Men Black Genuine Leather Biker Jacket", price: "₹3,999", mrp: "7,999", img: "new arr 1.avif" },
+
+    "new-hm":       { brand: "H&M",       name: "Oversized Denim Jacket",           price: "₹2,799", mrp: "4,999", img: "new arri 2.webp" },
+
+    "new-zara":     { brand: "ZARA",      name: "Premium Beige Trench Coat",        price: "₹5,999", mrp: "9,999", img: "new arrival3.webp" },
+
+    "new-wrogn":    { brand: "WROGN",     name: "Olive Green Bomber Jacket",        price: "₹2,499", mrp: "4,999", img: "new arrival4.webp" },
+
+    "new-hrx":      { brand: "HRX",       name: "Navy Blue Puffer Jacket",          price: "₹3,299", mrp: "5,999", img: "new arrival5.webp" },
+
+    "new-mast":     { brand: "MAST & HARBOUR", name: "Brown Suede Bomber Jacket",   price: "₹4,499", mrp: "7,999", img: "new arrival 7.webp" },
+
+    "new-here":     { brand: "HERE&NOW",  name: "Black Quilted Winter Jacket",      price: "₹2,199", mrp: "3,999", img: "images/new-arr8-big.jpg" },
+
+    "new-louis":    { brand: "LOUIS PHILIPPE", name: "Charcoal Formal Wool Coat",   price: "₹7,999", mrp: "14,999", img: "images/new-arr9-big.jpg" },
+
+    "new-allen":    { brand: "ALLEN SOLLY", name: "Camel Wool Overcoat",            price: "₹6,499", mrp: "12,999", img: "images/new-arr10-big.jpg" },
+    
+    "new-peter":    { brand: "PETER ENGLAND", name: "Grey Check Formal Blazer",      price: "₹4,999", mrp: "8,999", img: "images/new-arr11-big.jpg" }
+};
+
+
+
+
+
+// Product Load (koi bhi ID ho — winter ya new arrivals — dono chalenge!)
+const urlParams = new URLSearchParams(window.location.search);
+const id = urlParams.get('id');
+
+if (id && products[id]) {
+    const p = products[id];
+    document.getElementById('brand').textContent = p.brand;
+    document.getElementById('name').textContent = p.name;
+    document.getElementById('price').innerHTML = p.price + ` <span class="mrp">₹${p.mrp}</span>`;
+    document.getElementById('mainImg').src = p.img;
+    document.title = p.name + " - GLAMORA";
+} else {
+    document.getElementById('name').textContent = "Product Not Found 😢";
+    document.getElementById('mainImg').src = "images/placeholder.jpg";
+}
+
+// Size selection
+document.querySelectorAll('.size-btn').forEach(btn => {
+    btn.onclick = function() {
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+    };
+});
+
+// Search overlay
+const overlay = document.getElementById('searchOverlay');
+document.getElementById('openSearch')?.addEventListener('click', () => overlay.classList.add('active'));
+document.getElementById('closeSearch')?.addEventListener('click', () => overlay.classList.remove('active'));
+overlay?.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('active'); });
+document.addEventListener('keydown', e => { if (e.key === "Escape") overlay.classList.remove('active'); });
+
+        
+
+
+
+
+// PRODUCT.HTML KE LIYE FINAL SCRIPT — #cartCountProductPage PE COUNT DIKHEGA 1000%
+let cart = JSON.parse(localStorage.getItem("glamora_cart") || "[]");
+
+function updateCartCount() {
+    const total = cart.reduce((sum, item) => sum + item.qty, 0);
+    
+    // TERA EXACT BADGE ID → #cartCountProductPage
+    const badge = document.getElementById("cartCountProductPage");
+    if (badge) {
+        if (total > 0) {
+            badge.textContent = total;
+            badge.style.display = "flex";
+        } else {
+            badge.style.display = "none";
+        }
+    }
+}
+
+// Product details button mein daal do
+document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.querySelector(".add-btn");
+    if (!btn) return;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id') || "unknown";
+
+    const name = document.querySelector("h1, h2, .product-name, .name")?.textContent.trim() || "Product";
+    const price = document.querySelector(".price, .product-price")?.textContent.trim() || "₹999";
+    const img = document.querySelector(".main-product-img img, img")?.src || "";
+
+    btn.dataset.id = id;
+    btn.dataset.name = name;
+    btn.dataset.price = price;
+    btn.dataset.img = img;
+});
+
+// ADD TO BAG CLICK
+document.addEventListener("click", e => {
+    const btn = e.target.closest(".add-btn");
+    if (!btn) return;
+
+    const item = {
+        id: btn.dataset.id,
+        name: btn.dataset.name,
+        // price: btn.dataset.price,
+        price: (btn.dataset.price || "₹999").split(' ')[0].trim(),
+        img: btn.dataset.img,
+        qty: 1
+    };
+
+    const existing = cart.find(i => i.id === item.id);
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push(item);
+    }
+
+    localStorage.setItem("glamora_cart", JSON.stringify(cart));
+    updateCartCount();   // YE LINE COUNT BADHAYEGI
+
+    // Toast
+    const toast = document.createElement("div");
+    toast.textContent = "Added to bag!";
+    toast.style.cssText = "position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:16px 40px;border-radius:50px;z-index:99999;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,0.5);";
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2200);
+});
+
+// Page load pe count dikhao
+updateCartCount();
+    </script>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const slider = document.getElementById("newArrivalSlider");
+        const urlParams = new URLSearchParams(window.location.search);
+        const cat = urlParams.get('id') || 'shirts';
+    
+        const newArrivals = {
+            shirts: [
+                {id:"nuon-brown", img:"shirts1.webp", brand:"NUON", name:"Brown Checks Relaxed Shirt", price:"₹1,499"},
+                {id:"nuon-black", img:"shirts2.webp", brand:"NUON", name:"Black Checkered Shirt", price:"₹1,499"},
+                {id:"nuon-grey", img:"shirts3.webp", brand:"NUON", name:"Grey & White Checks", price:"₹1,499"},
+                {id:"roadster-white", img:"shirts4.webp", brand:"ROADSTER", name:"White Oxford Shirt", price:"₹1,299"},
+                {id:"peter-blue", img:"shirts5.webp", brand:"PETER ENGLAND", name:"Sky Blue Formal", price:"₹1,799"},
+                {id:"allen-navy", img:"shirts6.webp", brand:"ALLEN SOLLY", name:"Navy Striped Premium", price:"₹2,199"},
+                {id:"hrx-printed", img:"shirts7.webp", brand:"HRX", name:"Printed Casual Shirt", price:"₹999"},
+                {id:"wrogn-maroon", img:"shirts8.webp", brand:"WROGN", name:"Maroon & Black Checks", price:"₹1,699"},
+                {id:"nuon-brown", img:"shirts1.webp", brand:"NUON", name:"Limited Edition Brown", price:"₹1,699"},
+                {id:"roadster-white", img:"shirts4.webp", brand:"ROADSTER", name:"Premium White Slim", price:"₹1,499"}
+            ],
+            tshirts: [
+                {id:"hrx-black", img:"img/Tshirt1.webp", brand:"HRX", name:"Black Oversized Cotton", price:"₹799"},
+                {id:"roadster-grey", img:"img/Tshirt2.webp", brand:"ROADSTER", name:"Grey Melange Solid", price:"₹599"},
+                {id:"wrogn-white", img:"img/Tshirt3.webp", brand:"WROGN", name:"White Graphic Print", price:"₹999"},
+                {id:"uspa-navy", img:"img/Tshirt4.webp", brand:"U.S. POLO", name:"Navy Polo Classic", price:"₹1,499"},
+                {id:"levis-red", img:"img/Tshirt5.webp", brand:"LEVI'S", name:"Red Logo Printed", price:"₹1,299"},
+                {id:"puma-black", img:"img/Tshirt6.webp", brand:"PUMA", name:"Black Dry-Fit Sports", price:"₹899"},
+                {id:"jack-olive", img:"img/Tshirt7.webp", brand:"JACK & JONES", name:"Olive Henley Slim", price:"₹1,199"},
+                {id:"being-blue", img:"img/Tshirt8.webp", brand:"BEING HUMAN", name:"Blue Slim Fit", price:"₹1,099"},
+                {id:"hrx-black", img:"img/Tshirt1.webp", brand:"HRX", name:"Black Premium Drop", price:"₹899"},
+                {id:"wrogn-white", img:"img/Tshirt3.webp", brand:"WROGN", name:"White Limited Edition", price:"₹1,199"}
+            ],
+            jeans: [
+                {id:"roadster-blue", img:"img/jeans1.webp", brand:"ROADSTER", name:"Blue Slim Stretch", price:"₹1,299"},
+                {id:"levis-511", img:"img/jeans2.webp", brand:"LEVI'S", name:"511 Dark Wash", price:"₹2,599"},
+                {id:"pepe-black", img:"img/jeans3.webp", brand:"PEPE JEANS", name:"Black Skinny Fit", price:"₹1,999"},
+                {id:"wrangler-grey", img:"img/jeans4.webp", brand:"WRANGLER", name:"Grey Comfort Fit", price:"₹1,799"},
+                {id:"spyker-distress", img:"img/jeans5.webp", brand:"SPYKAR", name:"Blue Distressed", price:"₹1,599"},
+                {id:"killer-navy", img:"img/jeans6.webp", brand:"KILLER", name:"Navy Carrot Fit", price:"₹1,499"},
+                {id:"jacknjones-wash", img:"img/jeans7.webp", brand:"JACK & JONES", name:"Light Wash Slim", price:"₹2,199"},
+                {id:"uspa-dark", img:"img/jeans8.webp", brand:"U.S. POLO", name:"Dark Original Jeans", price:"₹2,799"},
+                {id:"roadster-blue", img:"img/jeans1.webp", brand:"ROADSTER", name:"Premium Stretch Blue", price:"₹1,499"},
+                {id:"pepe-black", img:"img/jeans3.webp", brand:"PEPE JEANS", name:"Black Premium Skinny", price:"₹2,199"}
+            ]
+        };
+    
+        const products = newArrivals[cat] || newArrivals.shirts;
+        slider.innerHTML = products.map(p => `
+            <a href="product.html?id=${p.id}" style="text-decoration:none;color:inherit;">
+                <div class="arrival-card">
+                    <img src="${p.img}" alt="${p.name}">
+                    <p class="brand">${p.brand}</p>
+                    <p class="name">${p.name}</p>
+                    <p class="price">${p.price}</p>
+                    <span class="new-badge">NEW</span>
+                </div>
+            </a>
+        `).join('');
+    
+        // Arrow controls
+        document.querySelector('.next-btn').onclick = () => slider.scrollBy({left: 320, behavior: 'smooth'});
+        document.querySelector('.prev-btn').onclick = () => slider.scrollBy({left: -320, behavior: 'smooth'});
+    });
+    </script>
+
+
+<!-- 
+
+
+// YE PURA SCRIPT REPLACE KAR DE (bilkul neeche daal dena) -->
+<!-- <script>
+let cart = JSON.parse(localStorage.getItem("glamora_cart") || "[]");
+
+function updateCount() {
+    const total = cart.reduce((s, i) => s + i.qty, 0);
+    document.querySelectorAll("#cartCount, #cartCountMobile, .cart-count").forEach(b => {
+        if (total > 0) {
+            b.textContent = total;
+            b.style.display = "flex";
+        } else {
+            b.style.display = "none";
+        }
+    });
+}
+
+// Direct button click listener (sabse powerful)
+document.addEventListener("click", function(e) {
+    if (e.target.classList.contains("add-to-cart-btn") || e.target.closest(".add-to-cart-btn")) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const btn = e.target.closest(".add-to-cart-btn");
+        const item = {
+            id: btn.dataset.id,
+            name: btn.dataset.name,
+            price: btn.dataset.price,
+            img: btn.dataset.img,
+            qty: 1
+        };
+
+        const existing = cart.find(x => x.id === item.id);
+        if (existing) existing.qty++;
+        else cart.push(item);
+
+        localStorage.setItem("glamora_cart", JSON.stringify(cart));
+        updateCount();
+
+        // Toast
+        const t = document.createElement("div");
+        t.textContent = "✓ Added to cart!";
+        t.style.cssText = "position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:16px 40px;border-radius:50px;z-index:99999;font-weight:600;";
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2000);
+    }
+});
+
+updateCount(); // page load pe
+</script> -->
+
+<script src="cart.js"></script>
+
+
+
+</body>
+</html>

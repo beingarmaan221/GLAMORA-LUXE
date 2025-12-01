@@ -1,0 +1,839 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women - GLAMORA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;background:#fff;color:#333;overflow-x:hidden;}
+
+     
+        .navbar{
+            position:fixed;top:0;left:0;right:0;background:#fff;z-index:1000;
+            padding:20px 5%;display:flex;align-items:center;justify-content:space-between;
+            box-shadow:0 2px 20px rgba(0,0,0,0.05);height:84px;
+        }
+
+        html {
+  scroll-behavior: smooth;
+}
+
+
+        .hamburger{display:none;font-size:28px;cursor:pointer;color:#000;} 
+         .nav-left{display:flex;align-items:center;gap:50px;font-weight:500;font-size:15px;} 
+        .nav-left a,.dropdown>a{color:#333;text-decoration:none !important;transition:0.3s;}
+        .nav-left a:hover,.dropdown:hover>a{color:#000;}
+        .dropdown{position:relative;}
+        .dropdown>a::after{content:'\f078';font-family:'Font Awesome 6 Free';font-weight:900;margin-left:6px;font-size:11px;opacity:0.6;}
+        .dropdown-content{
+            position:absolute;top:100%;left:50%;transform:translateX(-50%);
+            background:#fff;min-width:210px;padding:18px 0;border-radius:14px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.15);opacity:0;visibility:hidden;
+            transition:all 0.35s ease;margin-top:15px;z-index:999;
+        }
+        .dropdown:hover .dropdown-content{opacity:1;visibility:visible;margin-top:8px;}
+        .dropdown-content a{display:block;padding:12px 28px;color:#555;font-size:14.5px;text-decoration:none;}
+        .dropdown-content a:hover{background:#f9f9f9;color:#000;padding-left:34px;}
+        .logo{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:#000;text-decoration:none;}
+         .nav-right{display:flex;align-items:center;gap:24px;} 
+    
+        .nav-right i{font-size:20px;cursor:pointer;color:#000;transition:0.3s;}
+        .nav-right i:hover{color:#333;}
+        .cart-btn{
+            background:#000;color:#fff;padding:12px 28px;border-radius:50px;
+            font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;
+            position:relative;transition:0.3s;
+        } 
+        .cart-btn:hover{background:#333;}
+        .cart-count{
+            position:absolute;top:-10px;right:-10px;background:#e74c3c;color:#fff;
+            font-size:11px;font-weight:bold;min-width:20px;height:20px;border-radius:50%;
+            display:flex;align-items:center;justify-content:center;
+            border:2px solid #fff;padding:0 5px;
+        }
+
+        
+.cart-btn i{
+    color: white;
+}
+
+        .overlay{
+            position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(0,0,0,0.95);
+            z-index:9999;display:flex;align-items:center;justify-content:center;
+            opacity:0;visibility:hidden;transition:all 0.4s ease;
+        }
+        .overlay.active{opacity:1;visibility:visible;}
+        .close-overlay{position:absolute;top:40px;right:40px;font-size:42px;color:#fff;cursor:pointer;}
+        .search-box{position:relative;width:90%;max-width:700px;}
+        .search-box input{
+            width:100%;padding:24px 90px 24px 40px;font-size:26px;border:none;
+            border-radius:50px;outline:none;background:#fff;
+        }
+        .search-box i{position:absolute;right:30px;top:50%;transform:translateY(-50%);font-size:28px;color:#333;}
+
+        .mobile-menu{
+            position:fixed;top:0;right:-100%;width:100%;height:100vh;background:#fff;
+            z-index:9998;padding:120px 40px 60px;transition:right 0.5s cubic-bezier(0.77,0,0.18,1);
+            overflow-y:auto;
+        }
+        .mobile-menu.active{right:0;}
+        .mobile-menu a{display:block;padding:18px 0;font-size:17px;color:#333;text-decoration:none;border-bottom:1px solid #eee;}
+        .mobile-dropdown{padding:22px 0;border-bottom:1px solid #eee;cursor:pointer;font-weight:500;position:relative;}
+        .mobile-dropdown::after{content:'\f078';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;right:0;top:22px;transition:0.3s;}
+        .mobile-dropdown.active::after{transform:rotate(180deg);}
+        .mobile-dropdown-content{max-height:0;overflow:hidden;transition:max-height 0.5s ease;background:#f8f8f8;padding-left:20px;}
+        .mobile-dropdown.active .mobile-dropdown-content{max-height:500px;padding:15px 0 15px 20px;} 
+
+        /* PRODUCTS GRID - 4 PER ROW */
+          .container{max-width:1480px;margin:0 auto;padding:120px 20px 60px;}
+        .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;}
+        .product-card{background:#fff;transition:0.4s;cursor:pointer;}
+        .product-card:hover{transform:translateY(-15px);box-shadow:0 20px 40px rgba(0,0,0,0.1);}
+        .product-card img{width:100%;height:480px;object-fit:cover;}
+        .product-info{padding:20px;text-align:left;}
+        .brand{font-size:13px;color:#888;margin-bottom:5px;}
+        .name{font-size:16px;font-weight:500;line-height:1.4;margin-bottom:10px;}
+        .price{font-size:19px;font-weight:bold;color:#e74c3c;margin-bottom:15px;}
+        .add-btn{
+            width:100%;padding:16px;background:#000;color:#fff;border:none;
+            border-radius:50px;font-weight:700;cursor:pointer;transition:0.3s;
+        }
+        .add-btn:hover{background:#333;}
+
+        @media (max-width:1024px){.products-grid{grid-template-columns:repeat(3,1fr);}}
+        @media (max-width:768px){
+           /* .products-grid { 
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 20px;} */
+
+
+        .products-grid { 
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 22px !important;
+    }
+
+    .product-card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .product-card img {
+        height: 300px !important;
+        object-fit: contain !important;   /* Clean — no crop */
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .product-info {
+        padding: 14px;
+    }
+
+    .name {
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+    .price {
+        font-size: 17px;
+    }
+
+    .add-btn {
+        padding: 12px 0 !important;
+        font-size: 13px;
+    }
+
+
+
+
+
+            .navbar {
+        justify-content: space-between !important;
+        padding: 18px 5% !important;
+    }
+    .hamburger {
+        display: block !important;
+        font-size: 26px;
+    }
+    .logo {
+        position: absolute !important;
+        left: 45% !important;
+        transform: translateX(-50%) !important;
+        font-size: 30px !important;
+        z-index: 1;
+    }
+    .nav-left {
+        display: none !important;
+    }
+    .nav-right {
+        gap: 18px !important;
+        position: relative;
+        z-index: 2;
+    }
+    .cart-btn {
+        padding: 10px 20px !important;
+        font-size: 14px !important;
+    }
+}
+.cart-btn i{
+    color:white;
+    
+}
+        
+        @media (max-width:480px){
+            /* .products-grid{grid-template-columns:2,1fr !important; } */
+            .container{padding:100px 15px 40px;}
+
+
+
+
+            .products-grid {
+        grid-template-columns: 2,1fr !important; /* FIXED: 1 full-width product */
+        gap: 20px !important;
+    }
+
+    .product-card img {
+        
+        height: 300px !important;
+        object-fit: cover !important;
+        padding: 12px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .name {
+        font-size: 14px;
+    }
+
+    .price {
+        font-size: 16px;
+    }
+
+    .add-btn {
+        padding: 11px 0 !important;
+        font-size: 13px;
+    }
+
+
+
+
+
+
+
+
+        } 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <div class="nav-left">
+            <a href="index.html">HOME</a>
+            <div class="dropdown"><a href="#">MENS</a>
+                <div class="dropdown-content">
+                    <a href="productsss.html?id=shirts">Shirts</a>
+                    <a href="productsss.html?id=tshirts">T-Shirts</a>
+                    <a href="productsss.html?id=jeans">Jeans</a>
+                    <a href="jacket.html">Jackets</a>
+                </div>
+            </div>
+            <div class="dropdown"><a href="#">WOMEN</a>
+                <div class="dropdown-content">
+                    <a href="women.html?id=dresses">Dresses</a>
+                    <a href="women.html?id=tops">Tops</a>
+                    <a href="women.html?id=sarees">Sarees</a>
+                    <a href="women.html?id=kurtis">Kurtis</a>
+                    
+                </div>
+            </div>
+
+
+            <div class="dropdown"><a href="#">KIDS</a>
+                <div class="dropdown-content">
+                  <a href="kids.html" class="active">BOYS</a>
+                   
+                     <a href="kids.html" class="active">GIRLS</a>
+                     
+                    <a href="kids.html">Baby Care</a>
+                </div>
+            </div>
+            
+    
+
+
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+        <a href="index.html" class="logo">GLAMORA</a>
+
+        <div class="nav-right">
+        <i class="fas fa-search" id="openSearch"></i>
+        <button class="cart-btn" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-bag"></i> 
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </nav>
+
+    <div class="overlay" id="searchOverlay">
+        <div class="close-overlay" id="closeSearch">×</div>
+        <div class="search-box">
+            <input type="text" placeholder="Search for products, brands and more..." autofocus>
+            <i class="fas fa-search"></i>
+        </div>
+    </div>
+
+    
+    <div class="overlay" id="loginOverlay">
+        <div class="close-overlay" id="closeLogin">×</div>
+        <div style="background:#fff;padding:50px 40px;border-radius:16px;max-width:420px;width:90%;text-align:center;">
+            <h2 style="margin-bottom:10px;">LOG IN / SIGN UP</h2>
+            <p style="margin:15px 0 30px;color:#666;font-size:14px;">Get access to your Orders, Wishlist and Recommendations</p>
+            <button style="width:100%;padding:16px;background:#000;color:#fff;border:none;border-radius:12px;font-size:16px;cursor:pointer;">Continue with Phone</button>
+        </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">HOME</a>
+        <div class="mobile-dropdown" onclick="this.classList.toggle('active')">
+            MENS
+            <div class="mobile-dropdown-content">
+                <a href="productsss.html?id=shirts">Shirts</a>
+                <a href="productsss.html?id=tshirts">T-Shirts</a>
+                <a href="productsss.html?id=jeans">Jeans</a>
+                <a href="jacket.html">Jackets</a>
+            </div>
+        </div>
+        <div class="mobile-dropdown" onclick="this.classList.toggle('active')">
+            WOMEN
+            <div class="mobile-dropdown-content">
+                <a href="women.html?id=dresses">Dresses</a>
+                <a href="women.html?id=tops">Tops</a>
+                <a href="women.html?id=sarees">Sarees</a>
+                <a href="women.html?id=kurtis">Kurtis</a>
+              
+            </div>
+        </div>
+
+        <div class="dropdown"><a href="#">KIDS</a>
+            <div class="dropdown-content">
+              <a href="kids.html" class="active">BOYS</a>
+               
+                 <a href="kids.html" class="active">GIRLS</a>
+                 
+                <a href="kids.html">Baby Care</a>
+            </div>
+        </div>
+        
+
+
+        <a href="about.html">ABOUT</a>
+        <a href="contact.html">CONTACT</a>
+    </div>
+
+
+
+
+
+
+
+
+<div class="products-section">
+    <h1 class="section-title">Women's Collection</h1>
+    <div class="products-grid" id="womenGrid"></div>
+</div>
+
+
+<script> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </script>
+
+
+
+
+
+<script>
+    // HAMBURGER + CART (same rahega)
+    document.getElementById("hamburger").addEventListener("click", function(){
+        document.getElementById("mobileMenu").classList.toggle("active");
+    });
+    document.addEventListener("click", function(e){
+        if(!e.target.closest(".hamburger") && !e.target.closest(".mobile-menu")){
+            document.getElementById("mobileMenu").classList.remove("active");
+        }
+    });
+    
+    window.glamoraCart = window.glamoraCart || JSON.parse(localStorage.getItem("glamora_cart") || "[]");
+    let cart = window.glamoraCart;
+    function updateCartCount() {
+        const total = cart.reduce((s, i) => s + i.qty, 0);
+        document.querySelectorAll("#cartCount").forEach(b => {
+            b.textContent = total; b.style.display = total > 0 ? "flex" : "none";
+        });
+    }
+    updateCartCount();
+    
+    // CATEGORY FILTER
+    const urlParams = new URLSearchParams(window.location.search);
+    const category = urlParams.get('id');
+    
+    // SAB PRODUCTS — 12 DRESSES + 12 TOPS + 12 SAREES + 12 KURTIS = 48 TOTAL
+    const allProducts = [
+        // ==================== 12 DRESSES ====================
+        {id:"d1", cat:"dresses", brand:"GIA", name:"Black Mesh A-Line Dress", price:"₹2,999", oldPrice:"₹5,999", discount:"50% OFF", rating:"4.9", reviews:"3.2k", img:"dress1.webp"},
+        {id:"d2", cat:"dresses", brand:"GIA", name:"Red Floral Maxi Dress", price:"₹3,499", oldPrice:"₹6,999", discount:"50% OFF", rating:"4.8", reviews:"5.1k", img:"dresses3.webp"},
+
+        {id:"d3", cat:"dresses", brand:"GIA", name:"Emerald Green Satin Dress", price:"₹4,299", oldPrice:"₹8,999", discount:"52% OFF", rating:"5.0", reviews:"9.8k", img:"dresses2 - copy.webp"},
+
+        {id:"d4", cat:"dresses", brand:"GIA", name:"White Summer Cotton Dress", price:"₹2,499", oldPrice:"₹4,999", discount:"50% OFF", rating:"4.7", reviews:"4.2k", img:"dresses4.webp"},
+
+        {id:"d5", cat:"dresses", brand:"GIA", name:"Navy Striped Shirt Dress", price:"₹1,999", oldPrice:"₹3,999", discount:"50% OFF", rating:"4.6", reviews:"2.8k", img:"dresses5.webp"},
+
+        {id:"d6", cat:"dresses", brand:"GIA", name:"Pink Organza Party Dress", price:"₹5,999", oldPrice:"₹12,999", discount:"54% OFF", rating:"4.9", reviews:"7.5k", img:"dresses6.webp"},
+
+        {id:"d7", cat:"dresses", brand:"GIA", name:"Golden Sequin Gown", price:"₹7,999", oldPrice:"₹19,999", discount:"60% OFF", rating:"5.0", reviews:"12k", img:"dresses7.webp"},
+
+        {id:"d8", cat:"dresses", brand:"GIA", name:"Beige Linen Shirt Dress", price:"₹2,799", oldPrice:"₹5,599", discount:"50% OFF", rating:"4.8", reviews:"3.9k", img:"dresses8.webp"},
+
+
+        {id:"d9", cat:"dresses", brand:"GIA", name:"Maroon Velvet Evening Dress", price:"₹6,499", oldPrice:"₹14,999", discount:"57% OFF", rating:"4.9", reviews:"5.6k", img:"dresses9.webp"},
+
+        {id:"d10", cat:"dresses", brand:"GIA", name:"Ivory Designer Net Dress", price:"₹18,999", oldPrice:"₹35,999", discount:"47% OFF", rating:"4.9", reviews:"1.2k", img:"dresses10.webp"},
+
+        {id:"d11", cat:"dresses", brand:"GIA", name:"Blue Denim Casual Dress", price:"₹1,699", oldPrice:"₹3,399", discount:"50% OFF", rating:"4.7", reviews:"6.1k", img:"dresses11.webp"},
+
+        {id:"d12", cat:"dresses", brand:"GIA", name:"Black Metallic Ruffle Dress", price:"₹3,299", oldPrice:"₹6,999", discount:"53% OFF", rating:"4.9", reviews:"8.3k", img:"dresses3.webp"},
+    
+        // ==================== 12 TOPS ====================
+        {id:"t1", cat:"tops", brand:"GIA", name:"White Ribbed Crop Top", price:"₹1,499", oldPrice:"₹2,999", discount:"50% OFF", rating:"4.9", reviews:"11k", img:"top1.webp"},
+        {id:"t2", cat:"tops", brand:"GIA", name:"Black One-Shoulder Top", price:"₹1,899", oldPrice:"₹3,799", discount:"50% OFF", rating:"4.8", reviews:"9.2k", img:"top2.webp"},
+        {id:"t3", cat:"tops", brand:"GIA", name:"Pink Satin Wrap Top", price:"₹2,199", oldPrice:"₹4,399", discount:"50% OFF", rating:"4.9", reviews:"10k+", img:"top3.webp"},
+        {id:"t4", cat:"tops", brand:"GIA", name:"Red Peplum Blouse", price:"₹2,499", oldPrice:"₹4,999", discount:"50% OFF", rating:"4.9", reviews:"8.7k", img:"top4.webp"},
+        {id:"t5", cat:"tops", brand:"GIA", name:"Blue Denim Corset Top", price:"₹1,999", oldPrice:"₹3,999", discount:"50% OFF", rating:"4.8", reviews:"7.5k", img:"top5.webp"},
+        {id:"t6", cat:"tops", brand:"GIA", name:"Green Silk Cami Top", price:"₹1,799", oldPrice:"₹3,599", discount:"50% OFF", rating:"4.9", reviews:"6.8k", img:"top9.webp"},
+
+        {id:"t7", cat:"tops", brand:"GIA", name:"Yellow Floral Puff Sleeve", price:"₹1,699", oldPrice:"₹3,399", discount:"50% OFF", rating:"4.8", reviews:"9.1k", img:"top7.webp"},
+
+        {id:"t8", cat:"tops", brand:"GIA", name:"Lavender Off-Shoulder Top", price:"₹1,899", oldPrice:"₹3,799", discount:"50% OFF", rating:"4.9", reviews:"10.5k", img:"top8.webp"},
+
+        {id:"t9", cat:"tops", brand:"GIA", name:"Beige Knit Sweater Top", price:"₹2,799", oldPrice:"₹5,599", discount:"50% OFF", rating:"4.8", reviews:"5.3k", img:"top9.webp"},
+
+        {id:"t10", cat:"tops", brand:"GIA", name:"Navy Striped Shirt Top", price:"₹1,599", oldPrice:"₹3,199", discount:"50% OFF", rating:"4.7", reviews:"7.2k", img:"top10.webp"},
+
+        {id:"t11", cat:"tops", brand:"GIA", name:"White Lace Detail Top", price:"₹2,099", oldPrice:"₹4,199", discount:"50% OFF", rating:"4.9", reviews:"8.9k", img:"top11.webp"},
+
+        {id:"t12", cat:"tops", brand:"GIA", name:"Black Sequin Party Top", price:"₹3,499", oldPrice:"₹6,999", discount:"50% OFF", rating:"5.0", reviews:"15k+", img:"top1.webp"},
+    
+        // ==================== 12 SAREES ====================
+        {id:"s1", cat:"sarees", brand:"GIA", name:"Ivory Net Designer Saree", price:"₹18,999", oldPrice:"₹35,999", discount:"47% OFF", rating:"4.9", reviews:"892", img:"saree1.webp"},
+
+        {id:"s2", cat:"sarees", brand:"GIA", name:"Royal Blue Banarasi Silk", price:"₹14,999", oldPrice:"₹29,999", discount:"50% OFF", rating:"5.0", reviews:"2.1k", img:"saree2.webp"},
+
+        {id:"s3", cat:"sarees", brand:"GIA", name:"Pink Georgette Party Saree", price:"₹8,999", oldPrice:"₹17,999", discount:"50% OFF", rating:"4.8", reviews:"4.5k", img:"saree3.webp"},
+
+        {id:"s4", cat:"sarees", brand:"GIA", name:"Red Bridal Kanjivaram", price:"₹24,999", oldPrice:"₹49,999", discount:"50% OFF", rating:"5.0", reviews:"689", img:"saree4.webp"},
+
+
+
+        {id:"s5", cat:"sarees", brand:"GIA", name:"Green Organza Saree", price:"₹7,999", oldPrice:"₹15,999", discount:"50% OFF", rating:"4.9", reviews:"5.8k", img:"kurti1.webp"},
+
+        {id:"s6", cat:"sarees", brand:"GIA", name:"Golden Tissue Saree", price:"₹12,999", oldPrice:"₹25,999", discount:"48% OFF", rating:"4.9", reviews:"3.2k", img:"kurti2.webp"},
+
+        {id:"s7", cat:"sarees", brand:"GIA", name:"Black Sequence Saree", price:"₹9,999", oldPrice:"₹19,999", discount:"50% OFF", rating:"4.8", reviews:"6.7k", img:"kurti3.webp"},
+
+        {id:"s8", cat:"sarees", brand:"GIA", name:"Maroon Velvet Saree", price:"₹11,999", oldPrice:"₹23,999", discount:"50% OFF", rating:"4.9", reviews:"4.1k", img:"kurti4.webp"},
+
+        {id:"s9", cat:"sarees", brand:"GIA", name:"Peach Chiffon Saree", price:"₹6,999", oldPrice:"₹13,999", discount:"50% OFF", rating:"4.8", reviews:"7.3k", img:"saree1.webp"},
+
+        {id:"s10", cat:"sarees", brand:"GIA", name:"White Chikankari Saree", price:"₹10,999", oldPrice:"₹21,999", discount:"50% OFF", rating:"4.9", reviews:"5.5k", img:"saree2.webp"},
+
+        {id:"s11", cat:"sarees", brand:"GIA", name:"Purple Silk Saree", price:"₹13,999", oldPrice:"₹27,999", discount:"50% OFF", rating:"5.0", reviews:"3.8k", img:"kurti1.webp"},
+
+        {id:"s12", cat:"sarees", brand:"GIA", name:"Beige Embroidered Saree", price:"₹15,999", oldPrice:"₹31,999", discount:"49% OFF", rating:"4.9", reviews:"4.4k", img:"kurti2.webp"},
+    
+        // ==================== 12 KURTIS ====================
+        {id:"k1", cat:"kurtis", brand:"GIA", name:"Yellow Anarkali Kurti Set", price:"₹3,999", oldPrice:"₹7,999", discount:"50% OFF", rating:"4.9", reviews:"8.2k", img:"kurti1.webp"},
+
+        {id:"k2", cat:"kurtis", brand:"GIA", name:"Green Printed Straight Kurti", price:"₹1,799", oldPrice:"₹3,599", discount:"50% OFF", rating:"4.8", reviews:"10k+", img:"kurti2.webp"},
+
+        // {id "k3", cat:"kurtis", brand:"GIA", name:"Maroon Embroidered Kurti", price:"₹2,599", oldPrice:"₹5,199", discount:"50% OFF", rating:"4.9", reviews:"9.1k", img:"kurti3.webp"},
+        {id:"k5", cat:"kurtis", brand:"GIA", name:"Pink Chikankari Kurti", price:"₹2,999", oldPrice:"₹5,999", discount:"50% OFF", rating:"4.9", reviews:"12k", img:"kurti3.webp"},
+
+
+
+        {id:"k4", cat:"kurtis", brand:"GIA", name:"Blue Rayon Kurti", price:"₹1,999", oldPrice:"₹3,999", discount:"50% OFF", rating:"4.8", reviews:"7.8k", img:"kurti4.webp"},
+
+        {id:"k5", cat:"kurtis", brand:"GIA", name:"Pink Chikankari Kurti", price:"₹2,999", oldPrice:"₹5,999", discount:"50% OFF", rating:"4.9", reviews:"12k", img:"kurti5.webp"},
+
+        {id:"k6", cat:"kurtis", brand:"GIA", name:"Black Angrakha Kurti", price:"₹2,799", oldPrice:"₹5,599", discount:"50% OFF", rating:"4.8", reviews:"6.5k", img:"kurti6.webp"},
+
+        {id:"k7", cat:"kurtis", brand:"GIA", name:"White Cotton Kurti", price:"₹1,699", oldPrice:"₹3,399", discount:"50% OFF", rating:"4.7", reviews:"8.9k", img:"kurti7.webp"},
+
+        {id:"k8", cat:"kurtis", brand:"GIA", name:"Red Festive Kurti Set", price:"₹4,499", oldPrice:"₹8,999", discount:"50% OFF", rating:"5.0", reviews:"5.3k", img:"kurti8.webp"},
+
+        {id:"k9", cat:"kurtis", brand:"GIA", name:"Beige Palazzo Kurti Set", price:"₹3,299", oldPrice:"₹6,599", discount:"50% OFF", rating:"4.9", reviews:"7.1k", img:"kurti9.webp"},
+
+        {id:"k10", cat:"kurtis", brand:"GIA", name:"Navy Blue Long Kurti", price:"₹2,199", oldPrice:"₹4,399", discount:"50% OFF", rating:"4.8", reviews:"6.8k", img:"kurti10.webp"},
+
+        {id:"k11", cat:"kurtis", brand:"GIA", name:"Purple Georgette Kurti", price:"₹2,899", oldPrice:"₹5,799", discount:"50% OFF", rating:"4.9", reviews:"8.4k", img:"kurti1.webp"},
+
+        {id:"k12", cat:"kurtis", brand:"GIA", name:"Peach Designer Kurti", price:"₹3,599", oldPrice:"₹7,199", discount:"50% OFF", rating:"5.0", reviews:"9.7k", img:"kurti2.webp"}
+    ];
+    
+    // FILTER + TITLE CHANGE
+    let productsToShow = allProducts.filter(p => p.cat === "dresses");
+    let pageTitle = "Women's Dresses";
+    
+    if (category === "tops") { productsToShow = allProducts.filter(p => p.cat === "tops"); pageTitle = "Women's Tops"; }
+    else if (category === "sarees") { productsToShow = allProducts.filter(p => p.cat === "sarees"); pageTitle = "Women's Sarees"; }
+    else if (category === "kurtis") { productsToShow = allProducts.filter(p => p.cat === "kurtis"); pageTitle = "Women's Kurtis"; }
+    
+    document.querySelector(".section-title").textContent = pageTitle;
+    
+    // RENDER ALL PRODUCTS
+    document.addEventListener("DOMContentLoaded", () => {
+        const grid = document.getElementById("womenGrid");
+        grid.innerHTML = "";
+        productsToShow.forEach(p => {
+            grid.innerHTML += `
+                <div class="product-card" onclick="openProductDetail('${p.id}')">
+                    <img src="${p.img}" alt="${p.name}" loading="lazy">
+                    <div class="product-info">
+                        <div class="brand">${p.brand}</div>
+                        <div class="name">${p.name}</div>
+                        <div class="price-line">
+                            <span class="price">${p.price}</span>
+                            <span class="old-price">${p.oldPrice}</span>
+                            <span class="discount">${p.discount}</span>
+                        </div>
+                        <div class="rating">★ ${p.rating} (${p.reviews})</div>
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('${p.id}')">
+                            ADD TO CART
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+    });
+    
+    function openProductDetail(id) {
+        const product = allProducts.find(p => p.id === id);
+        localStorage.setItem("currentProduct", JSON.stringify(product));
+        window.location.href = "product-detail.html";
+    }
+    
+    function addToCart(id) {
+        const product = allProducts.find(p => p.id === id);
+        const item = {id: product.id, name: product.name, price: product.price, img: product.img, qty: 1};
+        const ex = cart.find(i => i.id === item.id);
+        if (ex) ex.qty++; else cart.push(item);
+        localStorage.setItem("glamora_cart", JSON.stringify(cart));
+        window.glamoraCart = cart;
+        updateCartCount();
+        const toast = document.createElement("div");
+        toast.textContent = "Added to bag!";
+        toast.style.cssText = "position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:16px 60px;border-radius:50px;z-index:99999;font-weight:600;";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+    </script>
+
+
+
+
+ <style>
+ .products-section{padding:120px 5% 100px;background:#fafafa;}
+ .section-title{text-align:center;font-size:44px;font-weight:600;margin-bottom:60px;letter-spacing:1px;}
+ .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:35px;max-width:1480px;margin:0 auto;}
+ .product-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);transition:all 0.4s;cursor:pointer;}
+ .product-card:hover{transform:translateY(-16px);box-shadow:0 25px 50px rgba(0,0,0,0.15);}
+ .product-card img{width:100%;height:480px;object-fit:cover;}
+ .product-info{padding:22px;text-align:left;}
+ .brand{font-size:13px;color:#777;margin-bottom:5px;}
+ .name{font-size:16px;font-weight:500;line-height:1.4;margin-bottom:8px;}
+ .price-line{margin-bottom:8px;}
+ .price{font-size:19px;font-weight:bold;color:#e74c3c;margin-right:8px;}
+ .old-price{font-size:14px;color:#999;text-decoration:line-through;margin-right:8px;}
+ .discount{font-size:13px;color:#2e8b57;font-weight:600;}
+ .rating{font-size:14px;color:#ffa500;margin-bottom:12px;}
+ .add-to-cart-btn{width:100%;padding:16px;background:#000;color:#fff;border:none;border-radius:50px;font-weight:600;cursor:pointer;transition:0.3s;}
+ .add-to-cart-btn:hover{background:#333;}
+
+ @media (max-width:1024px){.products-grid{grid-template-columns:repeat(3,1fr);}}
+ @media (max-width:768px){.products-grid{grid-template-columns:repeat(2,1fr);gap:25px;}}
+ @media (max-width:480px){.products-grid{grid-template-columns:1fr;gap:20px;}.product-card img{height:420px;}}
+ </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- PREMIUM DARK FOOTER - GLAMORA (har page pe dikhega) -->
+<footer class="glamora-footer">
+    <div class="footer-container">
+        <!-- Column 1 -->
+        <div class="footer-col">
+            <h4>MAY WE HELP YOU?</h4>
+            <ul>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">My Order</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Email Unsubscribe</a></li>
+                <li><a href="#">Sitemap</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h4>THE COMPANY</h4>
+            <ul>
+                <li><a href="#">About GLAMORA</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Legal</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+                <li><a href="#">Cookie Settings</a></li>
+                <li><a href="#">Corporate Information</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h4>STORE LOCATOR</h4>
+            <div class="locator">
+                <a href="#" class="locator-link">Country/Region, City <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="newsletter">
+                <h4>SIGN UP FOR GLAMORA UPDATES</h4>
+                <p>By entering your email address below, you consent to receiving our newsletter with access to our latest collections, events and initiatives. More details on this are provided in our <a href="#">Privacy Policy</a>.</p>
+                <div class="email-input">
+                    <input type="email" placeholder="Email">
+                    <button><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="country">
+                <h4>COUNTRY/REGION</h4>
+                <p><u>India</u></p>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="footer-bottom">
+        <div class="footer-bottom-container">
+            <div class="brand-name">GLAMORA</div>
+            <div class="copyright">© 2025 GLAMORA. All rights reserved.</div>
+        </div>
+    </div>
+</footer>
+
+
+<style>
+.glamora-footer {
+    background: #000;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    padding: 80px 5% 0;
+    margin-top: 100px;
+}
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid #333;
+}
+.footer-col h4 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    opacity: 0.8;
+}
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-col ul li {
+    margin-bottom: 14px;
+}
+.footer-col ul li a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.footer-col ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+.locator-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.newsletter h4 { margin: 40px 0 15px; font-size: 13px; letter-spacing: 2px; }
+.newsletter p { font-size: 13px; line-height: 1.6; opacity: 0.8; margin-bottom: 20px; }
+.email-input {
+    display: flex;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 10px;
+    width: 100%;
+    max-width: 380px;
+}
+.email-input input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    flex: 1;
+    font-size: 15px;
+}
+.email-input button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.country h4 { margin: 50px 0 10px; font-size: 13px; letter-spacing: 2px; }
+.country p { font-size: 14px; }
+
+/* Bottom Bar */
+.footer-bottom {
+    background: #000;
+    padding: 30px 5%;
+    text-align: center;
+    border-top: 1px solid #333;
+}
+.footer-bottom-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.copyright {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+@media (max-width: 968px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .footer-bottom-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .brand-name { font-size: 28px; }
+}
+@media (max-width: 600px) {
+    .glamora-footer { padding: 60px 5% 0; }
+    .footer-col h4 { font-size: 12px; }
+    .email-input { max-width: 100%; }
+}
+
+.newsletter p a,
+.footer-col a[href*="Privacy"] {
+    color: #fff !important;
+    text-decoration: underline !important;
+}
+
+
+.newsletter p a:hover,
+.footer-col a:hover {
+    color: #fff !important;
+    opacity: 0.8;
+}
+
+</style>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

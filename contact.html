@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - GLAMORA</title>
+
+    <script>
+        if (performance.getEntriesByType("navigation")[0].type === "reload") {
+          window.location.href = "index.html";
+        }
+      </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;background:#fafafa;color:#333;line-height:1.7;}
+
+        /* NAVBAR */
+
+        html {
+  scroll-behavior: smooth;
+}
+
+        .navbar{
+            position:fixed;top:0;left:0;right:0;background:#fff;z-index:1000;
+            padding:20px 5%;display:flex;align-items:center;justify-content:space-between;
+            box-shadow:0 2px 20px rgba(0,0,0,0.05);height:84px;
+        }
+        .hamburger{display:none;font-size:28px;cursor:pointer;color:#000;}
+        .nav-left{display:flex;gap:60px;align-items:center;font-weight:500;font-size:15px;}
+        .nav-left a{color:#333;text-decoration:none !important;transition:0.3s;} /* underline hata diya */
+        .nav-left a:hover{color:#000;font-weight:600;}
+        .logo{
+            font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:#000;
+            text-decoration:none !important;position:absolute;left: 55%;transform:translateX(-50%);
+        }
+        .cart-btn{
+            background:#000;color:#fff;padding:13px 28px;border-radius:50px;
+            font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;
+        }
+        .cart-btn:hover{background:#222;}
+
+        /* MOBILE MENU - UNDERLINE HATA DIYA */
+        .mobile-menu{
+            position:fixed;top:0;right:-100%;width:100%;height:100vh;background:#fff;
+            z-index:999;padding:120px 40px 60px;transition:0.5s ease;overflow-y:auto;
+        }
+        .mobile-menu.active{right:0;}
+        .mobile-menu a{
+            display:block;padding:20px 0;font-size:22px;color:#000;font-weight:500;
+            border-bottom:1px solid #eee;text-decoration:none !important;
+        }
+        .mobile-menu a:hover{color:#e74c3c;padding-left:10px;}
+
+        /* HERO */
+        .hero{
+            background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400') center/cover;
+            height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+            text-align:center;color:#fff;margin-top:84px;
+        }
+        .hero h1{font-family:'Playfair Display',serif;font-size:52px;margin-bottom:15px;}
+        .search-box{
+            max-width:600px;width:90%;background:#fff;border-radius:50px;overflow:hidden;
+            display:flex;box-shadow:0 15px 40px rgba(0,0,0,0.3);
+        }
+        .search-box input{flex:1;padding:20px 30px;border:none;outline:none;font-size:17px;}
+        .search-box button{background:#000;color:#fff;padding:0 35px;border:none;cursor:pointer;font-size:20px;}
+
+        /* HELP CARDS */
+        .help-container{max-width:1400px;margin:80px auto 40px;padding:0 5%;}
+        .help-grid{
+            display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;
+        }
+        .help-card{
+            background:#fff;padding:40px 25px;border-radius:20px;text-align:center;
+            box-shadow:0 8px 30px rgba(0,0,0,0.08);transition:0.4s;cursor:pointer;
+        }
+        .help-card:hover{transform:translateY(-12px);box-shadow:0 20px 50px rgba(0,0,0,0.15);}
+        .help-card i{font-size:48px;margin-bottom:20px;color:#e74c3c;}
+        .help-card h3{font-size:21px;font-weight:600;margin:15px 0;}
+
+        /* CONTENT SECTION */
+        .content{display:none;background:#fff;padding:60px 5%;margin:40px 0;border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,0.08);}
+        .content.active{display:block;}
+        .content h2{font-size:32px;margin-bottom:30px;text-align:center;font-family:'Playfair Display',serif;}
+        .faq{margin:25px 0;padding-bottom:20px;border-bottom:1px solid #eee;}
+        .faq h4{font-size:18px;font-weight:600;margin-bottom:10px;color:#e74c3c;}
+        .faq p{color:#555;font-size:16px;}
+
+        /* TRENDING TOPICS */
+        .trending-section{max-width:1400px;margin:100px auto;padding:0 5%;text-align:center;}
+        .trending-section h2{font-family:'Playfair Display',serif;font-size:42px;margin-bottom:12px;}
+        .trending-section p{color:#666;font-size:17px;margin-bottom:50px;}
+        .topics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;margin-bottom:60px;}
+        .topic-icon{width:90px;height:90px;border:2px solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:36px;}
+        .articles{display:flex;justify-content:center;gap:80px;flex-wrap:wrap;color:#444;}
+        .article-item span{display:block;font-size:14px;color:#999;margin-bottom:8px;}
+        .article-item p{font-weight:500;font-size:17px;}
+
+        @media (max-width:768px){
+            .hamburger{display:block;}
+            .nav-left{display:none;}
+            .hero h1{font-size:38px;}
+            .articles{gap:30px;flex-direction:column;align-items:center;}
+            .logo{
+               left: 40%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    <div class="nav-left">
+        <a href="index.html">HOME</a>
+        <a href="productsss.html">MENS</a>
+        <a href="women.html">WOMEN</a>
+        <a href="kids.html">KIDS</a>
+        <a href="about.html">ABOUT</a>
+       
+    </div>
+    <a href="index.html" class="logo">GLAMORA</a>
+    <button class="cart-btn" onclick="location.href='cart.html'">
+        <i class="fas fa-shopping-bag"></i> CART
+    </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">HOME</a>
+    <a href="productsss.html">MENS</a>
+    <a href="women.html">WOMEN</a>
+    <a href="kids.html">KIDS</a>
+    <a href="about.html">ABOUT</a>
+    
+    <a href="cart.html">MY CART</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>How can we help you?</h1>
+    <p>Search your question or choose a topic below</p>
+    <div class="search-box">
+        <input type="text" placeholder="Search FAQ here...">
+        <button><i class="fas fa-search"></i></button>
+    </div>
+</div>
+
+<!-- HELP CARDS -->
+<div class="help-container">
+    <div class="help-grid">
+        <div class="help-card" onclick="showContent('order')"><i class="fas fa-shopping-bag"></i><h3>Order Related</h3></div>
+        <div class="help-card" onclick="showContent('store')"><i class="fas fa-store"></i><h3>Store Related</h3></div>
+        <div class="help-card" onclick="showContent('payment')"><i class="fas fa-credit-card"></i><h3>Payments</h3></div>
+        <div class="help-card" onclick="showContent('shipping')"><i class="fas fa-truck"></i><h3>Shipping & Delivery</h3></div>
+        <div class="help-card" onclick="showContent('returns')"><i class="fas fa-undo"></i><h3>Returns & Refund</h3></div>
+        <div class="help-card" onclick="showContent('support')"><i class="fas fa-headset"></i><h3>Contact Support</h3></div>
+    </div>
+</div>
+
+<!-- CONTENT SECTIONS -->
+<div class="content active" id="order">
+    <h2>Order Related Queries</h2>
+    <div class="faq"><h4>How to track my order?</h4><p>Go to My Account → Orders → Click on your order → Track Package. Real-time updates!</p></div>
+    <div class="faq"><h4>Can I cancel my order?</h4><p>Yes, if not shipped. Go to Orders → Cancel. Instant refund if paid online.</p></div>
+    <div class="faq"><h4>Can I modify my order?</h4><p>Sorry, not possible after placing. Cancel & reorder with correct details.</p></div>
+    <div class="faq"><h4>Payment failed but money deducted?</h4><p>Amount auto-refunded in 5-7 days. Contact bank if not received.</p></div>
+</div>
+
+<div class="content" id="store">
+    <h2>Store Related</h2>
+    <div class="faq"><h4>Do you have physical stores?</h4><p>Currently 100% online for best prices & fast delivery. Physical stores launching soon!</p></div>
+    <div class="faq"><h4>Can I pickup from store?</h4><p>Not yet, but coming soon in select cities!</p></div>
+</div>
+
+<div class="content" id="payment">
+    <h2>Payment Options</h2>
+    <div class="faq"><h4>Which payment methods are accepted?</h4><p>UPI, Credit/Debit Cards, Net Banking, Wallets, EMI, Cash on Delivery</p></div>
+    <div class="faq"><h4>Is COD available?</h4><p>Yes! Available pan-India. ₹50 charge may apply on some pincodes.</p></div>
+</div>
+
+<div class="content" id="shipping">
+    <h2>Shipping & Delivery</h2>
+    <div class="faq"><h4>Delivery time?</h4><p>Metro: 2-4 days | Rest India: 4-7 days | Remote areas: 7-10 days</p></div>
+    <div class="faq"><h4>Shipping charges?</h4><p>FREE above ₹799 | Only ₹79 below that</p></div>
+</div>
+
+<div class="content" id="returns">
+    <h2>Returns & Refund</h2>
+    <div class="faq"><h4>Return policy?</h4><p>Easy 15-day returns. Unused with tags & original packing.</p></div>
+    <div class="faq"><h4>How to return?</h4><p>My Orders → Select item → Return → Schedule pickup (free)</p></div>
+    <div class="faq"><h4>Refund time?</h4><p>Instant wallet refund or 5-7 days to bank</p></div>
+</div>
+
+<div class="content" id="support">
+    <h2>Contact Us</h2>
+    <p style="text-align:center;font-size:20px;">
+        WhatsApp: <a href="https://wa.me/919876543210">+91 98765 43210</a><br><br>
+        Email: care@glamora.in<br><br>
+        Support: 9 AM - 9 PM (All days)
+    </p>
+</div>
+
+<!-- TRENDING TOPICS -->
+<div class="trending-section">
+    <h2>Trending Topics</h2>
+    <p>Find our most viewed articles & guides here</p>
+    <div class="topics-grid">
+        <div class="topic-item"><div class="topic-icon"><i class="fas fa-map-marker-alt"></i></div><h4>Store Locator</h4></div>
+        <div class="topic-item"><div class="topic-icon"><i class="fas fa-shopping-cart"></i></div><h4>Our Products</h4></div>
+    </div>
+    <div class="articles">
+        <div class="article-item"><span>Article 1</span><p>How can I return my order?</p></div>
+        <div class="article-item"><span>Article 2</span><p>Where to check the status of my order?</p></div>
+        <div class="article-item"><span>Article 3</span><p>Can I exchange an online order at a store?</p></div>
+    </div>
+</div>
+
+<script>
+// Hamburger
+document.getElementById("hamburger").addEventListener("click", e=>{
+    e.stopPropagation();
+    document.getElementById("mobileMenu").classList.toggle("active");
+});
+document.addEventListener("click", e=>{
+    const menu = document.getElementById("mobileMenu");
+    const ham = document.getElementById("hamburger");
+    if (!menu.contains(e.target) && !ham.contains(e.target)) menu.classList.remove("active");
+});
+
+// Show content
+function showContent(id){
+    document.querySelectorAll(".content").forEach(c => c.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    window.scrollTo({top: document.getElementById(id).offsetTop - 100, behavior: 'smooth'});
+}
+</script>
+
+
+
+
+
+<!-- PREMIUM DARK FOOTER - GLAMORA (har page pe dikhega) -->
+<footer class="glamora-footer">
+    <div class="footer-container">
+        <!-- Column 1 -->
+        <div class="footer-col">
+            <h4>MAY WE HELP YOU?</h4>
+            <ul>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">My Order</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Email Unsubscribe</a></li>
+                <li><a href="#">Sitemap</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h4>THE COMPANY</h4>
+            <ul>
+                <li><a href="#">About GLAMORA</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Legal</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+                <li><a href="#">Cookie Settings</a></li>
+                <li><a href="#">Corporate Information</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h4>STORE LOCATOR</h4>
+            <div class="locator">
+                <a href="#" class="locator-link">Country/Region, City <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="newsletter">
+                <h4>SIGN UP FOR GLAMORA UPDATES</h4>
+                <p>By entering your email address below, you consent to receiving our newsletter with access to our latest collections, events and initiatives. More details on this are provided in our <a href="#">Privacy Policy</a>.</p>
+                <div class="email-input">
+                    <input type="email" placeholder="Email">
+                    <button><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="country">
+                <h4>COUNTRY/REGION</h4>
+                <p><u>India</u></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-container">
+            <div class="brand-name">GLAMORA</div>
+            <div class="copyright">© 2025 GLAMORA. All rights reserved.</div>
+        </div>
+    </div>
+</footer>
+
+<!-- FOOTER CSS (head mein ya style tag mein daal de) -->
+<style>
+.glamora-footer {
+    background: #000;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    padding: 80px 5% 0;
+    margin-top:50px;
+
+}
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid #333;
+}
+.footer-col h4 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    opacity: 0.8;
+}
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-col ul li {
+    margin-bottom: 14px;
+}
+.footer-col ul li a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.footer-col ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+.locator-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.newsletter h4 { margin: 40px 0 15px; font-size: 13px; letter-spacing: 2px; }
+.newsletter p { font-size: 13px; line-height: 1.6; opacity: 0.8; margin-bottom: 20px; }
+.email-input {
+    display: flex;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 10px;
+    width: 100%;
+    max-width: 380px;
+}
+.email-input input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    flex: 1;
+    font-size: 15px;
+}
+.email-input button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.country h4 { margin: 50px 0 10px; font-size: 13px; letter-spacing: 2px; }
+.country p { font-size: 14px; }
+
+/* Bottom Bar */
+.footer-bottom {
+    background: #000;
+    padding: 30px 5%;
+    text-align: center;
+    border-top: 1px solid #333;
+}
+.footer-bottom-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.copyright {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 968px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .footer-bottom-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .brand-name { font-size: 28px; }
+}
+@media (max-width: 600px) {
+    .glamora-footer { padding: 60px 5% 0; }
+    .footer-col h4 { font-size: 12px; }
+    .email-input { max-width: 100%; }
+}
+/* Privacy Policy ka blue color hatao – bilkul white kar do */
+.newsletter p a,
+.footer-col a[href*="Privacy"] {
+    color: #fff !important;
+    text-decoration: underline !important;
+}
+
+/* Hover pe bhi white rahe */
+.newsletter p a:hover,
+.footer-col a:hover {
+    color: #fff !important;
+    opacity: 0.8;
+}
+
+</style>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

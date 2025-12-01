@@ -1,0 +1,1113 @@
+
+
+
+  <!DOCTYPE html>
+<html lang="en">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winterwear - GLAMORA</title>
+
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Poppins',sans-serif; background:#fff; color:#333; overflow-x:hidden; }
+        html {
+  scroll-behavior: smooth;
+}
+        /* NAVBAR */
+        .navbar {
+            position:fixed; top:0; left:0; right:0; background:#fff; z-index:1000;
+            padding:20px 5%; display:flex; align-items:center; justify-content:space-between;
+            box-shadow:0 2px 20px rgba(0,0,0,0.05);
+        }
+        .hamburger { display:none; font-size:28px; cursor:pointer; color:#000; }
+        .nav-left { display:flex; align-items:center; gap:50px; font-weight:500; font-size:15px; }
+        .nav-left a, .dropdown > a { color:#333; text-decoration:none !important; transition:0.3s; }
+        .nav-left a:hover, .dropdown:hover > a { color:#000; }
+        .dropdown { position:relative; }
+        .dropdown > a::after { content:'\f078'; font-family:'Font Awesome 6 Free'; font-weight:900; margin-left:6px; font-size:11px; opacity:0.6; }
+        .dropdown-content {
+            position:absolute; top:100%; left:50%; transform:translateX(-50%);
+            background:#fff; min-width:210px; padding:18px 0; border-radius:14px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.15); opacity:0; visibility:hidden;
+            transition:all 0.35s ease; margin-top:15px; z-index:999;
+        }
+        .dropdown:hover .dropdown-content { opacity:1; visibility:visible; margin-top:8px; }
+        .dropdown-content a { display:block; padding:12px 28px; color:#555; font-size:14.5px; text-decoration:none; }
+        .dropdown-content a:hover { background:#f9f9f9; color:#000; padding-left:34px; }
+        .logo { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#000; text-decoration:none; }
+        .nav-right { display:flex; align-items:center; gap:24px; }
+        .nav-right i { font-size:20px; cursor:pointer; color:#000; transition:0.3s; }
+        .nav-right i:hover { color:#333; }
+        .cart-btn { background:#000; color:#fff; padding:12px 24px; border-radius:50px; font-size:14px; font-weight:500; cursor:pointer; display:flex; align-items:center; gap:8px; position:relative; }
+        .cart-count { position:absolute; top:-8px; right:-8px; background:#e74c3c; color:#fff; font-size:12px; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+
+        /* SEARCH OVERLAY */
+        .search-overlay {
+            position:fixed; top:0; left:0; width:100%; height:100vh; background:rgba(0,0,0,0.95);
+            z-index:9999; display:flex; align-items:center; justify-content:center;
+            opacity:0; visibility:hidden; transition:all 0.4s ease;
+        }
+        .search-overlay.active { opacity:1; visibility:visible; }
+        .close-search { position:absolute; top:40px; right:40px; font-size:42px; color:#fff; cursor:pointer; z-index:10000; }
+        .search-box { position:relative; width:90%; max-width:700px; }
+        .search-box input { width:100%; padding:24px 90px 24px 40px; font-size:26px; border:none; border-radius:50px; outline:none; background:#fff; }
+        .search-box i { position:absolute; right:30px; top:50%; transform:translateY(-50%); font-size:28px; color:#333; }
+
+        /* LOGIN OVERLAY */
+        .login-overlay {
+            position:fixed; top:0; left:0; width:100%; height:100vh; background:rgba(0,0,0,0.8);
+            z-index:9999; display:flex; align-items:center; justify-content:center;
+            opacity:0; visibility:hidden; transition:all 0.4s ease;
+        }
+        .login-overlay.active { opacity:1; visibility:visible; }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            position:fixed; top:0; right:-100%; width:100%; height:100vh; background:#fff;
+            z-index:9998; padding:120px 40px 60px; transition:right 0.5s cubic-bezier(0.77,0,0.18,1);
+            overflow-y:auto;
+        }
+        .mobile-menu.active { right:0; }
+        .mobile-menu a { display:block; padding:18px 0; font-size:17px; color:#333; text-decoration:none; border-bottom:1px solid #eee; }
+        .mobile-dropdown { padding:22px 0; border-bottom:1px solid #eee; cursor:pointer; font-weight:500; position:relative; }
+        .mobile-dropdown::after { content:'\f078'; font-family:'Font Awesome 6 Free'; font-weight:900; position:absolute; right:0; top:22px; transition:0.3s; }
+        .mobile-dropdown.active::after { transform:rotate(180deg); }
+        .mobile-dropdown-content { max-height:0; overflow:hidden; transition:max-height 0.5s ease; background:#f8f8f8; padding-left:20px; }
+        .mobile-dropdown.active .mobile-dropdown-content { max-height:500px; padding:15px 0 15px 20px; }
+
+        /* WINTER SECTION */
+        .winter-section { padding:140px 5% 120px; background:#fafafa; }
+        .section-title { text-align:center; font-family:'Playfair Display',serif; font-size:42px; font-weight:600; margin-bottom:60px; color:#000; margin-top: -19px;}
+        .products-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:30px; max-width:1400px; margin:0 auto; }
+        .product-card { background:#fff; border-radius:12px; overflow:hidden; transition:all 0.4s ease; box-shadow:0 5px 15px rgba(0,0,0,0.05); }
+        .product-card:hover { transform:translateY(-12px); box-shadow:0 20px 40px rgba(0,0,0,0.12); }
+        .product-img { position:relative; overflow:hidden; }
+        .product-img img { width:100%; height:auto; display:block; transition:transform 0.6s ease; }
+        .product-card:hover .product-img img { transform:scale(1.05); }
+        .wishlist-heart { position:absolute; top:15px; right:15px; width:36px; height:36px; background:rgba(255,255,255,0.9); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; color:#999; cursor:pointer; }
+        .wishlist-heart:hover { color:#e74c3c; transform:scale(1.1); }
+        .product-info { padding:20px; text-align:left; }
+        .brand { font-size:13px; color:#888; margin-bottom:6px; letter-spacing:1px; }
+        .name { font-size:15px; color:#333; margin-bottom:12px; line-height:1.4; height:42px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+        .colors { display:flex; gap:6px; margin-bottom:10px; }
+        .color { width:16px; height:16px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #ddd; }
+        .price { font-size:17px; font-weight:600; color:#000; }
+
+        .cart-btn i{
+    color: white;
+}
+
+.add-to-cart-btn {
+    margin-top: 14px;
+    width: 100%;
+    padding: 14px;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background: #333;
+}
+
+.product-link {
+    position: relative;
+    display: block;
+}
+.add-to-cart-btn {
+    position: relative;
+    z-index: 10;
+}
+
+
+        /* RESPONSIVE */
+        @media (max-width:992px) {
+            .hamburger { display:block; }
+            .nav-left { display:none; }
+            .nav-right .cart-btn, .nav-right .fa-user { display:none; }
+            .nav-right .fa-search, .nav-right .fa-shopping-bag { display:block !important; }
+            .products-grid { grid-template-columns:repeat(2,1fr); gap:24px; }
+            .winter-section { padding-top:100px; }
+        }
+        @media (max-width:600px) {
+            .products-grid { gap:16px; }
+            .section-title { font-size:32px; }
+            .section-title{
+                margin-top: 15px;
+               
+            }
+
+            .section-title-1{
+                font-size: 1.7rem;
+                margin-bottom: 10px;
+            }
+
+
+
+        }
+
+
+/* Mobile mein cart dikhao, lock bilkul nahi */
+@media (max-width: 992px) {
+    .mobile-cart-only { display: flex !important; }
+    .desktop-cart-only { display: none !important; }
+    .nav-right .fa-lock { display: none !important; }   /* lock hata diya */
+    
+
+.cart-btn i{
+    color: black;
+}
+}
+
+/* Desktop mein mobile wala cart chhupao */
+@media (min-width: 993px) {
+    .mobile-cart-only { display: none !important; }
+    .desktop-cart-only { display: flex !important; }
+}
+
+
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <div class="nav-left">
+            <a href="index.html">HOME</a>
+            <div class="dropdown"><a href="#">MENS</a>
+                <div class="dropdown-content">
+                    <!-- <a href="#">Shirts</a> --><a href="productsss.html?cat=shirts">Shirts</a>
+                    <!-- <a href="#">T-Shirts</a> --><a href="productsss.html?id=tshirts">T-Shirts</a>
+                   
+                    <a href="jacket.html">Jackets</a>
+                    <a href="productsss.html?id=jeans">Jeans</a>
+                </div>
+            </div>
+            <div class="dropdown"><a href="#">WOMEN</a>
+                <div class="dropdown-content">
+                    <!-- <a href="#">Dresses</a><a href="#">Tops</a><a href="#">Sarees</a><a href="#">Kurtis</a> -->
+                    <a href="women.html?id=dresses">Dresses</a>
+                    <a href="women.html?id=tops">Tops</a>
+                       <a href="women.html?id=sarees">Sarees</a>
+                       <a href="women.html?id=kurtis">Kurtis</a>
+                </div>
+            </div>
+
+
+            <div class="dropdown"><a href="#">KIDS</a>
+                <div class="dropdown-content">
+                  <a href="kids.html" class="active">BOYS</a>
+                   
+                     <a href="kids.html" class="active">GIRLS</a>
+                     
+                    <a href="kids.html">Baby Care</a>
+                </div>
+            </div>
+            
+
+
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+        <a href="index.html" class="logo">GLAMORA</a>
+
+        
+        <!-- YE PURA NAV-RIGHT REPLACE KAR DE (bas ye ek jagah) -->
+        <div class="nav-right">
+            <i class="fas fa-search" id="openSearch"></i>
+
+            <!-- YE CART MOBILE KE LIYE DIKHEGA -->
+            <button class="cart-btn mobile-cart-only" onclick="window.location.href='cart.html'" style="position:relative; background:none; border:none; color:#000; cursor:pointer; padding:0; font-size:14px; font-weight:500; display:none; align-items:center; gap:8px;">
+                <i class="fas fa-shopping-bag"></i> 
+                <span style="font-size:13px;">CART</span>
+                <span class="cart-count" id="cartCountMobile" style="position:absolute; top:-10px; right:-8px; background:#e74c3c; color:#fff; font-size:11px; font-weight:bold; min-width:20px; height:20px; border-radius:50%; display:none; align-items:center; justify-content:center; border:2px solid #fff; padding:0 5px;">0</span>
+            </button>
+
+            <!-- Desktop wala cart (tera purana wala) -->
+            <button class="cart-btn desktop-cart-only" onclick="window.location.href='cart.html'" style="position:relative;">
+                <i class="fas fa-shopping-bag"></i> MY CART
+                <span class="cart-count" id="cartCount" style="position:absolute; top:-10px; right:-10px; background:#e74c3c; color:#fff; font-size:11px; font-weight:bold; min-width:20px; height:20px; border-radius:50%; display:none; align-items:center; justify-content:center; border:2px solid #000; padding:0 5px;">0</span>
+            </button>
+
+            <i class="fas fa-user" id="openLogin"></i>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="close-search" id="closeSearch">×</div>
+        <div class="search-box">
+            <input type="text" placeholder="Search for products, brands and more..." autofocus>
+            <i class="fas fa-search"></i>
+        </div>
+    </div>
+
+    <!-- Login Overlay -->
+    <div class="login-overlay" id="loginOverlay">
+        <div style="background:#fff;padding:50px 40px;border-radius:16px;max-width:420px;width:90%;text-align:center;position:relative;">
+            <div class="close-search" id="closeLogin" style="top:15px;right:15px;color:#999;font-size:32px;cursor:pointer;">×</div>
+            <h2>LOG IN / SIGN UP</h2>
+            <p style="margin:15px 0 30px;color:#666;">Get access to your Orders, Wishlist and Recommendations</p>
+            <button style="width:100%;padding:16px;background:#000;color:#fff;border:none;border-radius:12px;font-size:16px;cursor:pointer;">Continue with Phone</button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">HOME</a>
+        <div class="mobile-dropdown" onclick="this.classList.toggle('active')">
+             MENS
+            <div class="mobile-dropdown-content">
+                <a href="productsss.html?id=shirts">Shirts</a>
+                <a href="productsss.html?id=tshirts">T-Shirts</a>
+              
+                <a href="jacket.html">Jackets</a>
+                <a href="productsss.html?id=jeans">Jeans</a>
+            </div> 
+
+
+
+
+
+
+        </div>
+        <div class="mobile-dropdown" onclick="this.classList.toggle('active')">
+            WOMEN
+            <div class="mobile-dropdown-content">
+                <!-- <a href="#">Dresses</a>
+                <a href="#">Tops</a>
+                <a href="#">Sarees</a>
+                <a href="#">Kurtis</a> --> <a href="women.html?id=dresses">Dresses</a>
+                 <a href="women.html?id=tops">Tops</a>
+                 <a href="women.html?id=sarees">Sarees</a>
+                 <a href="women.html?id=kurtis">Kurtis</a>
+            </div>
+        </div>
+        <a href="about.html">ABOUT</a>
+        <a href="contact.html">CONTACT</a>
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- WINTERWEAR SECTION - FULLY WORKING WITH PRODUCT LINKS -->
+<section class="winter-section">
+    <h2 class="section-title">Winterwear for Men</h2>
+
+    <div class="products-grid">
+
+        <!-- Product 1 -->
+        <a href="product.html?id=mustard-jacket" class="product-link">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="jacket1.webp" alt="Mustard Jacket">
+                    <div class="wishlist-heart"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="brand">ASCOT</h3>
+                    <p class="name">Ascot Mustard Knitted Relaxed-Fit Jacket</p>
+                    <div class="colors">
+                        <span class="color" style="background:#d4a574;"></span>
+                        <span class="color" style="background:#444;"></span>
+                    </div>
+                    <p class="price">₹1,999.00</p>
+
+                    <button class="add-to-cart-btn"
+        data-id="mustard-jacket"
+        data-name="Ascot Mustard Knitted Relaxed-Fit Jacket"
+        data-price="₹1,999"
+        data-img="jacket1.webp">
+    ADD TO CART
+</button>
+                </div>
+            </div>
+        </a>
+
+        <!-- Product 2 -->
+        <a href="product.html?id=wine-jacket" class="product-link">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="jacket 2.webp" alt="Wine Jacket">
+                    <div class="wishlist-heart"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="brand">ASCOT</h3>
+                    <p class="name">Ascot Wine Relaxed-Fit Suede Jacket</p>
+                    <div class="colors">
+                        <span class="color" style="background:#722f37;"></span>
+                    </div>
+                    <p class="price">₹2,299.00</p>
+
+                    <button class="add-to-cart-btn"
+                    data-id="wine-jacket"
+                    data-name="Ascot Wine Relaxed-Fit Suede Jacket"
+                    data-price="₹2,299"
+                    data-img="jacket 2.webp">
+                ADD TO CART
+            </button>
+
+                </div>
+            </div>
+        </a>
+
+        <!-- Product 3 -->
+        <a href="product.html?id=wine-sweater" class="product-link">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="jackets3.webp" alt="Wine Sweater">
+                    <div class="w wishlist-heart"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="brand">ASCOT</h3>
+                    <p class="name">Ascot Wine Knit-Textured Sweater</p>
+                    <div class="colors">
+                        <span class="color" style="background:#5D2A42;"></span>
+                    </div>
+                    <p class="price">₹2,799.00</p>
+
+                    <button class="add-to-cart-btn"
+        data-id="wine-sweater"
+        data-name="Ascot Wine Knit-Textured Sweater"
+        data-price="₹2,799"
+        data-img="jackets3.webp">
+    ADD TO CART
+</button>
+
+                </div>
+            </div>
+        </a>
+
+        <!-- Product 4 -->
+        <a href="product.html?id=grey-jacket" class="product-link">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="jacket4.webp" alt="Grey Jacket">
+                    <div class="wishlist-heart"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="brand">ASCOT</h3>
+                    <p class="name">Ascot Light Grey Suede Jacket</p>
+                    <div class="colors">
+                        <span class="color" style="background:#bbb;"></span>
+                    </div>
+                    <p class="price">₹2,299.00</p>
+                    <button class="add-to-cart-btn"
+                    data-id="grey-jacket"
+                    data-name="Ascot Light Grey Suede Jacket"
+                    data-price="₹2,299"
+                    data-img="jacket4.webp">
+                ADD TO CART
+            </button>
+
+
+                </div>
+            </div>
+        </a>
+
+        <!-- Product 5 -->
+        <a href="product.html?id=navy-coat" class="product-link">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="jacket img5.webp" alt="Navy Coat">
+                    <div class="wishlist-heart"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="brand">ASCOT</h3>
+                    <p class="name">Ascot Navy Wool-Blend Overcoat</p>
+                    <div class="colors">
+                        <span class="color" style="background:#1c2b47;"></span>
+                    </div>
+                    <p class="price">₹4,999.00</p>
+
+<!-- Product 5 -->
+<button class="add-to-cart-btn"
+        data-id="navy-coat"
+        data-name="Ascot Navy Wool-Blend Overcoat"
+        data-price="₹4,999"
+        data-img="jacket img5.webp">
+    ADD TO CART
+</button>
+
+                </div>
+            </div>
+        </a>
+
+        <!-- Product 6 -->
+        <a href="product.html?id=olive-puffer" class="product-link">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="jacket img 6.webp" alt="Olive Puffer">
+                    <div class="wishlist-heart"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="brand">ASCOT</h3>
+                    <p class="name">Ascot Olive Green Puffer Jacket</p>
+                    <div class="colors">
+                        <span class="color" style="background:#556B2F;"></span>
+                    </div>
+                    <p class="price">₹3,299.00</p>
+
+                    <button class="add-to-cart-btn"
+                    data-id="olive-puffer"
+                    data-name="Ascot Olive Green Puffer Jacket"
+                    data-price="₹3,299"
+                    data-img="jacket img 6.webp">
+                ADD TO CART
+            </button>
+
+                </div>
+            </div>
+        </a>
+
+        <!-- Product 7 -->
+        <a href="product.html?id=charcoal-sweater" class="product-link">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="Jacket img7.webp" alt="Charcoal Sweater">
+                    <div class="wishlist-heart"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="brand">ASCOT</h3>
+                    <p class="name">Ascot Charcoal Merino Sweater</p>
+                    <div class="colors">
+                        <span class="color" style="background:#36454F;"></span>
+                    </div>
+                    <p class="price">₹2,199.00</p>
+
+                    <button class="add-to-cart-btn"
+                    data-id="charcoal-sweater"
+                    data-name="Ascot Charcoal Merino Sweater"
+                    data-price="₹2,199"
+                    data-img="Jacket img7.webp">
+                ADD TO CART
+            </button>
+
+                </div>
+            </div>
+        </a>
+
+        <!-- Product 8 -->
+        <a href="product.html?id=camel-coat" class="product-link">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="jacket img 8.webp" alt="Camel Coat">
+                    <div class="wishlist-heart"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="brand">ASCOT</h3>
+                    <p class="name">Ascot Camel Double-Breasted Coat</p>
+                    <div class="colors">
+                        <span class="color" style="background:#C19A6B;"></span>
+                    </div>
+                    <p class="price">₹5,999.00</p>
+
+                    <button class="add-to-cart-btn"
+                    data-id="camel-coat"
+                    data-name="Ascot Camel Double-Breasted Coat"
+                    data-price="₹5,999"
+                    data-img="jacket img 8.webp">
+                ADD TO CART
+            </button>
+                    
+                </div>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<!-- Yeh CSS bhi add kar dena (agar nahi hai toh) -->
+<style>
+    .product-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: transform 0.3s ease;
+    }
+
+    .product-link:hover {
+        transform: translateY(-4px);
+    }
+
+    .product-card {
+        transition: all 0.4s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+</style>
+
+    <script>
+        document.getElementById('hamburger').onclick = () => document.getElementById('mobileMenu').classList.toggle('active');
+        document.getElementById('openSearch').onclick = () => document.getElementById('searchOverlay').classList.add('active');
+        document.getElementById('closeSearch').onclick = () => document.getElementById('searchOverlay').classList.remove('active');
+        document.getElementById('openLogin').onclick = () => document.getElementById('loginOverlay').classList.add('active');
+        document.getElementById('closeLogin').onclick = () => document.getElementById('loginOverlay').classList.remove('active');
+
+        // Close on outside click
+        document.querySelectorAll('.search-overlay, .login-overlay').forEach(el => {
+            el.addEventListener('click', e => { if(e.target === el) el.classList.remove('active'); });
+        });
+
+        // Close on Escape
+        document.addEventListener('keydown', e => {
+            if(e.key === "Escape"){
+                document.getElementById('searchOverlay').classList.remove('active');
+                document.getElementById('loginOverlay').classList.remove('active');
+                document.getElementById('mobileMenu').classList.remove('active');
+            }
+        });
+
+
+
+
+
+
+// GLAMORA CART SYSTEM – JACKET.HTML KE LIYE 100% WORKING
+let cart = JSON.parse(localStorage.getItem("glamora_cart") || "[]");
+
+// Cart count update
+function updateCartCount() {
+    const total = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.querySelectorAll("#cartCount, .cart-count").forEach(badge => {
+        if (total > 0) {
+            badge.textContent = total;
+            badge.style.display = "flex";
+        } else {
+            badge.style.display = "none";
+        }
+    });
+}
+
+// ADD TO CART button click
+document.addEventListener("click", function(e) {
+    const btn = e.target.closest(".add-to-cart-btn");
+    if (!btn) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const id = btn.dataset.id;
+    const name = btn.dataset.name || "Jacket";
+    const price = btn.dataset.price;
+    const img = btn.dataset.img || btn.closest(".product-card").querySelector("img").src;
+
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ id, name, price, img, qty: 1 });
+    }
+
+    localStorage.setItem("glamora_cart", JSON.stringify(cart));
+    updateCartCount();
+
+    // Premium toast
+    const toast = document.createElement("div");
+    toast.textContent = "✓ " + name + " added to cart!";
+    toast.style.cssText = `
+        position:fixed; bottom:30px; left:50%; transform:translateX(-50%);
+        background:#000; color:#fff; padding:16px 40px; border-radius:50px;
+        font-weight:600; z-index:99999; box-shadow:0 10px 30px rgba(0,0,0,0.4);
+        animation:toast 2.5s ease forwards;
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2500);
+});
+
+// Page load pe count dikhao
+updateCartCount();
+</script>
+
+<style>
+@keyframes toast {
+    0% {opacity:0; transform:translateX(-50%) translateY(30px)}
+    15%,85% {opacity:1; transform:translateX(-50%) translateY(0)}
+    100% {opacity:0; transform:translateX(-50%) translateY(-30px)}
+}
+</style>
+
+
+
+
+
+
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- NEW ARRIVALS CAROUSEL - 100% WORKING & COMPACT -->
+ <section class="new-arrivals">
+    <h2 class="section-title-1">New Arrivals</h2>
+
+    <div class="carousel-wrapper">
+        <button class="arrow left" id="prevBtn">←</button>
+        <button class="arrow right" id="nextBtn">→</button>
+        <div class="carousel" id="carousel"> 
+<!--           
+            <a href="product.html?id=new-roadster" class="product-link"></a>
+    <div class="c-item">
+                <img src="new arr 1.avif" alt="Jacket">
+                <div class="info">
+                    <p class="brand">ROADSTER</p>
+                    <p class="name">Black Leather Biker</p>
+                    <p class="price">₹3,999</p>
+                </div>
+            </div>
+
+            <a href="product.html?id=new-hm" class="product-link"></a>
+            <div class="c-item">
+                <img src="new arri 2.webp" alt="Jacket">
+                <div class="info">
+                    <p class="brand">H&M</p>
+                    <p class="name">Denim Oversized Jacket</p>
+                    <p class="price">₹2,799</p>
+                </div>
+            </div> -->
+
+
+
+
+<!-- PRODUCT 1 - ROADSTER -->
+<a href="product.html?id=new-roadster" class="product-link">
+    <div class="c-item">
+        <img src="new arr 1.avif" alt="Black Leather Biker Jacket">
+        <div class="info">
+            <p class="brand">ROADSTER</p>
+            <p class="name">Men Black Genuine Leather Biker Jacket</p>
+            <p class="price">₹3,999</p>
+        </div>
+    </div>
+</a>
+
+<!-- PRODUCT 2 - H&M -->
+<a href="product.html?id=new-hm" class="product-link">
+    <div class="c-item">
+        <img src="new arri 2.webp" alt="Oversized Denim Jacket">
+        <div class="info">
+            <p class="brand">H&M</p>
+            <p class="name">Oversized Denim Jacket</p>
+            <p class="price">₹2,799</p>
+        </div>
+    </div>
+</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <a href="product.html?id=new-zara" class="product-link">
+            <div class="c-item">
+                <img src="new arrival 3.webp" alt="Jacket">
+                <div class="info">
+                    <p class="brand">ZARA</p>
+                    <p class="name">Beige Trench Coat</p>
+                    <p class="price">₹5,999</p>
+                </div>
+            </div>
+
+
+            <a href="product.html?id=new-wrogn" class="product-link">
+            <div class="c-item">
+                <img src="new arrival 4.webp" alt="Jacket">
+                <div class="info">
+                    <p class="brand">WROGN</p>
+                    <p class="name">Olive Bomber</p>
+                    <p class="price">₹2,499</p>
+                </div>
+            </div>
+
+            <a href="product.html?id=new-hrx" class="product-link">
+            <div class="c-item">
+                <img src="new arrival 5.webp" alt="Jacket">
+                <div class="info">
+                    <p class="brand">HRX</p>
+                    <p class="name">Navy Puffer Jacket</p>
+                    <p class="price">₹3,299</p>
+                </div>
+            </div>
+
+            <a href="product.html?id=new-mast" class="product-link">
+            <div class="c-item">
+                <img src="new arrival 7.webp" alt="Jacket">
+                <div class="info">
+                    <p class="brand">MAST & HARBOUR</p>
+                    <p class="name">Brown Suede Jacket</p>
+                    <p class="price">₹4,499</p>
+                </div>
+            </div>
+
+            <a href="product.html?id=new-here" class="product-link">
+            <div class="c-item">
+                <img src="new arr 1.avif" alt="Jacket">
+                <div class="info">
+                    <p class="brand">HERE&NOW</p>
+                    <p class="name">Black Quilted Jacket</p>
+                    <p class="price">₹2,199</p>
+                </div>
+            </div>
+
+            <a href="product.html?id=new-louis" class="product-link">
+            <div class="c-item">
+                <img src="new arrival 3.webp" alt="Jacket">
+                <div class="info">
+                    <p class="brand">LOUIS PHILIPPE</p>
+                    <p class="name">Charcoal Formal Coat</p>
+                    <p class="price">₹7,999</p>
+                </div>
+            </div>
+
+            <a href="product.html?id=new-allen" class="product-link">
+            <div class="c-item">
+                <img src="new arrival 4.webp" alt="Jacket">
+                <div class="info">
+                    <p class="brand">ALLEN SOLLY</p>
+                    <p class="name">Camel Wool Overcoat</p>
+                    <p class="price">₹6,499</p>
+                </div>
+            </div>
+
+            <a href="product.html?id=new-peter" class="product-link">
+            <div class="c-item">
+                <img src="new arri 2.webp" alt="Jacket">
+                <div class="info">
+                    <p class="brand">PETER ENGLAND</p>
+                    <p class="name">Grey Check Blazer</p>
+                    <p class="price">₹4,999</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+<style>
+    .new-arrivals {
+        padding: 80px 5% 60px;
+        background: #fafafa;
+        margin-top: -150px;
+    }
+    .new-arrivals .section-title {
+        text-align: center;
+        font-family: 'Playfair Display', serif;
+        font-size: 38px;
+        margin-bottom: 50px;
+        color: #000;
+    }
+
+    .new-arrivals h2{
+        font-size: 2.11rem;
+        margin-bottom: 10px;
+    }
+
+    .carousel-wrapper {
+        position: relative;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .carousel {
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        gap: 20px;
+        padding: 10px 0;
+        scrollbar-width: none;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+
+    .c-item {
+        min-width: 240px;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+    }
+    .c-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    .c-item img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+    }
+    .info {
+        padding: 14px;
+        text-align: left;
+    }
+    .info .brand {
+        font-size: 12px;
+        color: #666;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+    }
+    .info .name {
+        font-size: 14px;
+        color: #333;
+        margin: 6px 0;
+        height: 38px;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+    .info .price {
+        font-weight: 600;
+        font-size: 16px;
+        color: #000;
+    }
+
+    .arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0,0,0,0.7);
+        color: white;
+        border: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        font-size: 24px;
+        cursor: pointer;
+        z-index: 10;
+        transition: 0.3s;
+    }
+    .arrow:hover {
+        background: #000;
+        transform: translateY(-50%) scale(1.1);
+    }
+    .left { left: 10px; }
+    .right { right: 10px; }
+
+    @media (max-width: 768px) {
+        .c-item { min-width: 200px; }
+        .c-item img { height: 240px; }
+        .arrow { width: 38px; height: 38px; font-size: 20px; }
+    }
+</style>
+
+
+<script
+    const carousel = document.getElementById('carousel');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    nextBtn.onclick = () => {
+        carousel.scrollBy({ left: 780, behavior: 'smooth' }); 
+    };
+    prevBtn.onclick = () => {
+        carousel.scrollBy({ left: -780, behavior: 'smooth' });
+    };
+
+
+
+
+
+
+
+
+
+
+
+ 
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<section class="hero-banner">
+    <div class="hero-content">
+      
+    </div>     
+</section>  -->
+
+<style>
+    .hero-banner {
+        width: 100%;
+        height: 85vh;
+        min-height: 660px;
+        background: url('banner new 1.webp') center/cover no-repeat;   /* ← Yahan apni badi image daal dena */
+        background-attachment: fixed; /* parallax effect */
+        position: relative;
+        margin: 80px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero-banner::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.42); /* dark overlay */
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        max-width: 900px;
+        padding: 20px;
+    }
+
+    .hero-content h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 68px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        letter-spacing: 2px;
+    }
+
+    .hero-content p {
+        font-size: 24px;
+        margin-bottom: 32px;
+        font-weight: 300;
+        opacity: 0.95;
+    }
+
+    .shop-now-btn {
+        background: white;
+        color: #000;
+        padding: 16px 48px;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 50px;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .shop-now-btn:hover {
+        background: #000;
+        color: white;
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 768px) {
+        .hero-banner { height: 70vh; background-attachment: scroll; }
+        .hero-content h1 { font-size: 42px; }
+        .hero-content p { font-size: 18px; }
+        .shop-now-btn { padding: 14px 36px; font-size: 16px; }
+    }
+
+
+</style>
+
+
+
+
+<!-- ULTIMATE 100% WORKING FOOTER – COPY-PASTE KAR DE -->
+<div style="background:#000;color:#fff;padding:90px 20px 0;margin-top:120px;font-family:Arial,sans-serif;width:100%;clear:both;">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;padding-bottom:60px;border-bottom:1px solid #333;justify-content:space-between;">
+        
+        <div style="flex:1;min-width:200px;">
+            <h4 style="font-size:12px;letter-spacing:2px;margin-bottom:20px;opacity:0.8;">MAY WE HELP YOU?</h4>
+            <div style="font-size:14px;line-height:2.2;">
+                <div><a href="#" style="color:#ccc;text-decoration:none;">Contact Us</a></div>
+                <div><a href="#" style="color:#ccc;text-decoration:none;">My Order</a></div>
+                <div><a href="#" style="color:#ccc;text-decoration:none;">FAQs</a></div>
+                <div><a href="#" style="color:#ccc;text-decoration:none;">Privacy Policy</a></div>
+            </div>
+        </div>
+
+        <div style="flex:1;min-width:200px;">
+            <h4 style="font-size:12px;letter-spacing:2px;margin-bottom:20px;opacity:0.8;">THE COMPANY</h4>
+            <div style="font-size:14px;line-height:2.2;">
+                <div><a href="#" style="color:#ccc;text-decoration:none;">About GLAMORA</a></div>
+                <div><a href="#" style="color:#ccc;text-decoration:none;">Careers</a></div>
+                <div><a href="#" style="color:#ccc;text-decoration:none;">Legal</a></div>
+            </div>
+        </div>
+
+        <div style="flex:2;min-width:280px;">
+            <h4 style="font-size:12px;letter-spacing:2px;margin-bottom:15px;opacity:0.8;">SIGN UP FOR GLAMORA UPDATES</h4>
+            <p style="font-size:13px;opacity:0.8;line-height:1.6;margin-bottom:20px;">
+                Get latest offers & updates<br>
+                <a href="#" style="color:#fff;text-decoration:underline;">Privacy Policy</a>
+            </p>
+            <div style="display:flex;border-bottom:1px solid #fff;padding-bottom:8px;max-width:320px;">
+                <input type="email" placeholder="Email" style="background:none;border:none;outline:none;color:#fff;flex:1;font-size:15px;">
+                <button style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">→</button>
+            </div>
+            <p style="margin-top:40px;font-size:13px;opacity:0.8;">COUNTRY/REGION: <u>India</u></p>
+        </div>
+    </div>
+
+    <div style="text-align:center;padding:30px 20px;border-top:1px solid #333;">
+        <div style="font-family:serif;font-size:36px;font-weight:bold;letter-spacing:3px;margin-bottom:10px;">GLAMORA</div>
+        <div style="font-size:12px;opacity:0.6;">© 2025 GLAMORA. All rights reserved.</div>
+    </div>
+</div>
+
+<!-- Mobile fix -->
+<style>
+@media (max-width:768px) {
+    div[style*="display:flex"][style*="justify-content"] { flex-direction:column; text-align:center; }
+    div[style*="flex:2"] { text-align:center; }
+}
+</style>
+
+
+
+
+</body>
+</html>

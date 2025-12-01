@@ -1,0 +1,1365 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLAMORA - 100% Working Final</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Poppins',sans-serif; background:#fff; color:#333; overflow-x:hidden; }
+
+        /* Navbar */
+        .navbar {
+            position:fixed; top:0; left:0; right:0; background:#fff; z-index:1000;
+            padding:20px 5%; display:flex; align-items:center; justify-content:space-between;
+            box-shadow:0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Hamburger - Ab Dikhega Aur Kaam Karega */
+        .hamburger {
+            display:none;
+            font-size:28px;
+            cursor:pointer;
+            color:#000;
+        }
+
+        .nav-left {
+            display:flex; align-items:center; gap:50px; font-weight:500; font-size:15px;
+        }
+        .nav-left a, .dropdown > a {
+            color:#333; text-decoration:none !important; transition:0.3s;
+        }
+        .nav-left a:hover, .dropdown:hover > a { color:#000; }
+
+        /* Dropdown - Hover Only */
+        .dropdown { position:relative; }
+        .dropdown > a::after { content:'\f078'; font-family:'Font Awesome 6 Free'; font-weight:900; margin-left:6px; font-size:11px; opacity:0.6; }
+        .dropdown-content {
+            position:absolute; top:100%; left:50%; transform:translateX(-50%);
+            background:#fff; min-width:210px; padding:18px 0; border-radius:14px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.15); opacity:0; visibility:hidden;
+            transition:all 0.35s ease; margin-top:15px; z-index:999;
+        }
+        .dropdown:hover .dropdown-content { opacity:1; visibility:visible; margin-top:8px; }
+        .dropdown-content a { display:block; padding:12px 28px; color:#555; font-size:14.5px; text-decoration:none; }
+        .dropdown-content a:hover { background:#f9f9f9; color:#000; padding-left:34px; }
+
+        .logo { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#000; text-decoration:none; }
+
+        .nav-right { display:flex; align-items:center; gap:24px; }
+        .nav-right i { font-size:20px; cursor:pointer; color:#000; transition:0.3s; }
+        .nav-right i:hover { color:#333; }
+
+
+        .cart-btn {
+            background:#000; color:#fff; padding:12px 24px; border-radius:50px;
+            font-size:14px; font-weight:500; cursor:pointer; display:flex; align-items:center; gap:8px;
+            position:relative;
+        }
+        .cart-count {
+            position:absolute; top:-8px; right:-8px; background:#e74c3c; color:#fff;
+            font-size:12px; width:22px; height:22px; border-radius:50%; display:flex;
+            align-items:center; justify-content:center;
+        } 
+        
+        
+        html {
+  scroll-behavior: smooth;
+}
+
+
+
+        /* Search Overlay */
+        .search-overlay {
+            position:fixed; top:0; left:0; width:100%; height:100vh; background:rgba(0,0,0,0.92);
+            z-index:999; display:flex; align-items:center; justify-content:center;
+            opacity:0; visibility:hidden; transition:all 0.4s ease;
+        }
+        .search-overlay.active { opacity:1; visibility:visible; }
+        .close-search { position:absolute; top:30px; right:5%; font-size:40px; color:#fff; cursor:pointer; }
+        .search-box { width:90%; max-width:700px; position:relative; }
+        .search-box input {
+            width:100%; padding:22px 80px 22px 30px; font-size:26px; border:none; border-radius:50px;
+            outline:none; background:#fff; box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        }
+        .search-box i { position:absolute; right:25px; top:50%; transform:translateY(-50%); font-size:26px; color:#333; }
+
+        /* Login Popup - Perfect Center */
+        .login-overlay {
+            position:fixed; top:0; left:0; width:100%; height:100vh; background:rgba(0,0,0,0.7);
+            z-index:999; display:flex; align-items:center; justify-content:center; padding:20px;
+            opacity:0; visibility:hidden; transition:all 0.4s ease;
+            margin-top: 70px;
+        }
+        .login-overlay.active { opacity:1; visibility:visible; }
+        .login-modal {
+            background:#fff; width:100%; max-width:420px; border-radius:16px; padding:35px 30px;
+            position:relative; box-shadow:0 25px 70px rgba(0,0,0,0.25);
+        }
+        .close-login { position:absolute; top:15px; right:20px; font-size:28px; cursor:pointer; color:#aaa; }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position:fixed; top:0; right:-100%; width:100%; height:100vh; background:#fff;
+            z-index:998; padding:120px 40px 60px; transition:right 0.5s cubic-bezier(0.77,0,0.18,1);
+            overflow-y:auto;
+        }
+        .mobile-menu.active { right:0; }
+        .mobile-menu a { display:block; font-size:16px; font-weight:500; color:#333; padding:22px 0; border-bottom:1px solid #eee; text-decoration:none; }
+        .mobile-dropdown { cursor:pointer; font-size:16px; font-weight:500; padding:22px 0; border-bottom:1px solid #eee; position:relative; }
+        .mobile-dropdown::after { content:'\f078'; font-family:'Font Awesome 6 Free'; font-weight:900; float:right; }
+        .mobile-dropdown.active::after { transform:rotate(180deg); }
+        .mobile-dropdown-content { max-height:0; overflow:hidden; transition:max-height 0.5s ease; background:#f9f9f9; margin-left:20px; }
+        .mobile-dropdown.active .mobile-dropdown-content { max-height:600px; padding:15px 0; }
+
+        /* Hero */
+         /* .hero { position:relative; height:100vh; overflow:hidden; margin-top:65px; }
+        .hero-slide { position:absolute; top:0; left:0; width:100%; height:100%; background-size:cover; background-position:center; opacity:0; transition:opacity 1.5s ease; }
+        .hero-slide.active { opacity:1; } */
+
+        @media (max-width:992px) {
+            .hamburger { display:block; }
+            .nav-left, .nav-right .cart-btn, .nav-right .fa-user { display:none; }
+
+
+        } 
+
+
+/* HERO SLIDER STYLES */
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    margin-top: 66px;
+    cursor: pointer;
+     z-index: 5;
+}
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+
+.hero-slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+
+  
+}
+.hero-slide.active { opacity: 1; }
+
+.hero-slide.active { opacity: 1; z-index: 2; } /* active wala sabse upar */
+
+/* Arrows */
+
+
+
+
+
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+.slider-arrow:hover {
+    background: rgba(0,0,0,0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+.prev-arrow { left: 30px; }
+.next-arrow { right: 30px; }
+
+
+.slider-dots {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 14px;
+    z-index: 10;
+}
+.dot {
+    width: 8px; height: 8px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+.dot.active {
+    background: #fff;
+    transform: scale(1.3);
+    box-shadow: 0 0 15px rgba(255,255,255,0.8);
+}
+.mobile-tap-fix {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+
+
+.cart-btn i{
+    color: white;
+}
+
+@media (max-width: 992px) {
+    .slider-arrow { width: 45px; height: 45px; font-size: 20px; }
+    .prev-arrow { left: 15px; }
+    .next-arrow { right: 15px; }
+    .slider-dots { bottom: 25px; }
+
+
+
+
+} 
+
+/* Mobile pe alag image dikhao */
+ @media (max-width: 992px) {
+    
+    .hero-slide:nth-child(1) { background-image: url('hero mob img1.jpg'
+    ) !important; }
+    .hero-slide:nth-child(2) { background-image: url('hero mob img2.webp') !important; }
+    .hero-slide:nth-child(3) { background-image: url('hero mob img3.webp') !important; }
+    .hero-slide:nth-child(4) { background-image: url('hero mob img5.webp') !important; }
+}
+
+
+/* Mobile mein cart dikhao, lock bilkul nahi */
+@media (max-width: 992px) {
+    .mobile-cart-only { display: flex !important; }
+    .desktop-cart-only { display: none !important; }
+    .nav-right .fa-lock { display: none !important; }   /* lock hata diya */
+    
+
+.cart-btn i{
+    color: black;
+}
+}
+
+/* Desktop mein mobile wala cart chhupao */
+@media (min-width: 993px) {
+    .mobile-cart-only { display: none !important; }
+    .desktop-cart-only { display: flex !important; }
+}
+
+
+
+
+
+
+
+
+
+.full-banner {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .bg-slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .bg-slide.current { opacity: 1; z-index: 1; }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+    }
+
+    .banner-content h1 { font-size: 4rem; margin-bottom: 20px; }
+    .banner-content p  { font-size: 1.5rem; }
+
+    .arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 50%;
+    }
+    .arrow-left { left: 20px; }
+    .arrow-right { right: 20px; }
+
+    .indicator-wrapper {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+    .indicator-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 0 8px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .indicator-dot.active { background: white; }
+
+    @media (max-width: 768px) {
+      .banner-content h1 { font-size: 2.5rem; }
+      .banner-content p  { font-size: 1.2rem; }
+      .arrow-btn { width: 40px; height: 40px; font-size: 1.5rem; }
+    }
+
+    /* YE WAHI TUMHARA STYLE HAI – HAR SECTION KE LIYE ALAG SE */
+    @media (max-width: 768px) {
+      /* Section 1 - Mobile Images */
+      #section1 .bg-slide:nth-child(1) { background-image: url('women banner mob1.jpg') !important; }
+      #section1 .bg-slide:nth-child(2) { background-image: url('women banner mob2.jpg') !important; }
+      #section1 .bg-slide:nth-child(3) { background-image: url('women banner mob 3.jpg') !important; }
+      #section1 .bg-slide:nth-child(4) { background-image: url('women banner mob4.webp') !important; }
+
+      /* Section 2 - Mobile Images */
+      #section2 .bg-slide:nth-child(1) { background-image: url('baby kid1.jpg') !important; }
+      #section2 .bg-slide:nth-child(2) { background-image: url('baby kid2.jpg') !important; }
+
+      /* Section 3 - Mobile Images */
+      #section3 .bg-slide:nth-child(1) { background-image: url('perfume mob1.jpg') !important; }
+      #section3 .bg-slide:nth-child(2) { background-image: url('perfume mob2.jpg') !important; }
+
+    }
+
+
+    .bg-click-link {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 5;
+}
+
+
+
+
+
+    .fixed-bg-section {
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;        /* <-- YEH WAHI FIXED EFFECT */
+      background-repeat: no-repeat;
+      position: relative;
+    }
+
+    /* Desktop Image */
+    #fixedSection {
+      background-image: url('last banner.webp');   /* ← Apna desktop image yahan daal */
+      margin-bottom: -90px;
+    }
+
+    /* Mobile Image - Tumhare style mein (bilkul working) */
+    @media (max-width: 768px) {
+      #fixedSection {
+        background-image: url('last bannermob.jpg') !important;   /* ← Apna mobile image yahan daal */
+        background-attachment: scroll;   /* Optional: mobile pe fixed thoda laggy ho sakta hai */
+      }
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* TOP SCROLLING ANNOUNCEMENT BAR - 100% RESPONSIVE */
+/* TOP STRIP - SCROLL PE GAYAB */
+.top-announcement-bar {
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 48px;
+  z-index: 9999;
+  padding: 12px 0;
+  line-height: 1.4;
+  transition: transform 0.35s ease;
+}
+
+
+body.scrolled .top-announcement-bar {
+  transform: translateY(-100%);
+}
+
+/* NAVBAR - STRIP GAYAB HONE PE UPAR AA JAYE */
+.navbar {
+  position: fixed;
+  top: 48px;              /* strip ki height */
+  left: 0;
+  right: 0;
+  transition: top 0.35s ease;   /* smooth movement */
+  z-index: 1000;
+}
+
+body.scrolled .navbar {
+  top: 0 !important;     /* strip gayab → navbar top:0 pe aa jaye */
+}
+
+/* 
+.scrolling-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scrollText 35s linear infinite;
+  
+  animation-delay: -12s;          
+  transform: translateX(0);        
+} */
+
+
+.scrolling-text {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;               /* ← YE LINE SABSE ZAROORI (mobile fix) */
+   animation: scrollText 22s linear infinite; 
+}
+/* Animation – mobile + desktop dono ke liye perfect */
+ @keyframes scrollText {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+} 
+
+
+/* RESPONSIVE - sab devices pe perfect */
+@media (max-width: 768px) {
+  .top-announcement-bar {
+     font-size: 13px; padding: 10px 0; height: 44px; 
+   
+  }
+  .scrolling-text { animation-duration: 25s; }
+
+}
+
+@media (max-width: 480px) {
+  .top-announcement-bar {
+ font-size: 12.5px; padding: 9px 0; height: 42px; 
+  }
+  .scrolling-text {
+    animation: scrollText 25s linear infinite;
+  }
+}
+
+
+
+
+
+    </style>
+</head>
+<body>
+
+
+
+    <div class="top-announcement-bar">
+        <div class="scrolling-text">
+          FREE SHIPPING ON ORDERS ABOVE ₹2999 ✦ 30 DAYS EASY RETURN ✦ NEW ARRIVALS EVERY WEEK ✦ COD AVAILABLE PAN INDIA
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          FREE SHIPPING ON ORDERS ABOVE ₹2999 ✦ 30 DAYS EASY RETURN ✦ NEW ARRIVALS EVERY WEEK ✦ COD AVAILABLE PAN INDIA
+        </div>
+      </div>
+
+
+
+
+
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+
+        <div class="nav-left">
+            <a href="#">HOME</a>
+            <div class="dropdown"><a href="#">MENS</a>
+                <div class="dropdown-content">
+                    <a href="productsss.html?cat=shirts">Shirts</a>
+                      
+                        <a href="productsss.html?id=tshirts">T-Shirts</a>
+                    
+                        <a href="jacket.html">Jackets</a>
+                          <a href="productsss.html?id=jeans">Jeans</a>
+                </div>
+            </div>
+            <div class="dropdown"><a href="#">WOMEN</a>
+                <div class="dropdown-content">
+                   
+                    <a href="women.html?id=dresses">Dresses</a>
+                    <a href="women.html?id=tops">Tops</a>
+                       <a href="women.html?id=sarees">Sarees</a>
+                       <a href="women.html?id=kurtis">Kurtis</a>
+
+                </div>
+            </div>
+
+            <div class="dropdown"><a href="#">KIDS</a>
+                <div class="dropdown-content">
+                  <a href="kids.html" class="active">BOYS</a>
+                   
+                     <a href="kids.html" class="active">GIRLS</a>
+                     
+                    <a href="kids.html">Baby Care</a>
+                </div>
+            </div>
+
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+
+        <a href="#" class="logo">GLAMORA</a>
+
+        <!-- YE PURA NAV-RIGHT REPLACE KAR DE (bas ye ek jagah) -->
+        <div class="nav-right">
+            <i class="fas fa-search" id="openSearch"></i>
+
+            <!-- YE CART MOBILE KE LIYE DIKHEGA -->
+            <button class="cart-btn mobile-cart-only" onclick="window.location.href='cart.html'" style="position:relative; background:none; border:none; color:#000; cursor:pointer; padding:0; font-size:14px; font-weight:500; display:none; align-items:center; gap:8px;">
+                <i class="fas fa-shopping-bag"></i> 
+                <span style="font-size:13px;">CART</span>
+                <span class="cart-count" id="cartCountMobile" style="position:absolute; top:-10px; right:-8px; background:#e74c3c; color:#fff; font-size:11px; font-weight:bold; min-width:20px; height:20px; border-radius:50%; display:none; align-items:center; justify-content:center; border:2px solid #fff; padding:0 5px;">0</span>
+            </button>
+
+            <!-- Desktop wala cart (tera purana wala) -->
+            <button class="cart-btn desktop-cart-only" onclick="window.location.href='cart.html'" style="position:relative;">
+                <i class="fas fa-shopping-bag"></i> MY CART
+                <span class="cart-count" id="cartCount" style="position:absolute; top:-10px; right:-10px; background:#e74c3c; color:#fff; font-size:11px; font-weight:bold; min-width:20px; height:20px; border-radius:50%; display:none; align-items:center; justify-content:center; border:2px solid #000; padding:0 5px;">0</span>
+            </button>
+
+            <i class="fas fa-user" id="openLogin"></i>
+        </div>
+
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="close-search" id="closeSearch">×</div>
+        <div class="search-box">
+            <input type="text" placeholder="Search for products, brands and more..." autofocus>
+            <i class="fas fa-search"></i>
+        </div>
+    </div>
+
+    <!-- Login Popup -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-modal">
+            <span class="close-login" id="closeLogin">×</span>
+            <h2 style="text-align:center;font-size:24px;margin-bottom:8px;">LOG IN / SIGN UP</h2>
+            <p style="text-align:center;color:#666;font-size:14px;margin-bottom:25px;">Join Now for Seamless Shopping Experience</p>
+            <div style="margin-bottom:25px;">
+                <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:14px;">Easy order tracking</div>
+                <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:14px;">Manage return and exchange within 15-days</div>
+                <div style="display:flex;gap:10px;align-items:center;font-size:14px;">Exclusive deals and additional benefit</div>
+            </div>
+            <div style="position:relative;margin-bottom:20px;">
+                <input type="text" placeholder="Enter 10 digit mobile number" maxlength="10" style="width:100%;padding:16px 20px 16px 60px;border:1.5px solid #ddd;border-radius:12px;font-size:16px;">
+                <span style="position:absolute;left:20px;top:50%;transform:translateY(-50%);font-weight:600;color:#000;">+91</span>
+            </div>
+            <p style="font-size:12px;color:#666;margin-bottom:25px;">By Continuing, I agree to the <a href="#" style="color:#000;text-decoration:underline;">Terms & Conditions</a> & <a href="#" style="color:#000;text-decoration:underline;">Privacy Policy</a>.</p>
+            <button style="width:100%;background:#000;color:#fff;border:none;padding:16px;font-size:16px;font-weight:600;border-radius:12px;cursor:pointer;margin-bottom:20px;">GET OTP</button>
+            <div style="text-align:center;position:relative;margin:25px 0;color:#999;font-size:14px;"><span style="background:#fff;padding:0 15px;z-index:1;">OR</span><div style="position:absolute;top:50%;left:0;right:0;height:1px;background:#eee;"></div></div>
+            <button style="width:100%;padding:14px;border:1.5px solid #ddd;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:15px;cursor:pointer;">
+                <img src="https://www.google.com/favicon.ico" width="20" alt="G"> Continue with Google
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#">HOME</a>
+
+
+        <div class="mobile-dropdown" onclick="this.classList.toggle('active')">
+            MENS
+            <div class="mobile-dropdown-content">
+                <a href="productsss.html?id=shirts" onclick="event.stopPropagation();">Shirts</a>
+                <a href="productsss.html?id=tshirts" onclick="event.stopPropagation();">T-Shirts</a>
+               
+                
+                <a href="jacket.html" onclick="event.stopPropagation();">Jackets</a>
+                <a href="productsss.html?id=jeans" onclick="event.stopPropagation();">Jeans</a>
+            </div>
+        </div>
+
+
+
+
+        <div class="mobile-dropdown" onclick="this.classList.toggle('active')">
+            WOMEN
+            <div class="mobile-dropdown-content">
+              
+                 <a href="women.html?id=dresses">Dresses</a>
+                 <a href="women.html?id=tops">Tops</a>
+                    <a href="women.html?id=sarees">Sarees</a>
+                    <a href="women.html?id=kurtis">Kurtis</a>
+             
+              
+            </div>
+        </div>
+        
+        <div class="mobile-dropdown" onclick="this.classList.toggle('active')">
+           KIDS <!-- <a href="kids.html">KIDS</a> -->
+            <div class="mobile-dropdown-content">
+               
+                <a href="kids.html#boys">Boys</a>
+                <a href="kids.html#girls">Girls</a>
+                <a href="kids.html#babycare">Baby Care</a>
+
+            </div>
+        </div>
+        
+        <a href="about.html">ABOUT</a>
+        <a href="contact.html">CONTACT</a>
+    </div>
+
+     
+
+<section class="hero">
+    <div class="hero-slider">
+   
+ 
+        <div class="hero-slide active" 
+     onclick="window.location.href='jacket.html'" 
+     style="background-image:url('hero img1.jpg'); cursor:pointer;">
+     <a href="jacket.html" class="mobile-tap-fix"></a>
+</div>
+    
+
+
+<div class="hero-slide active" 
+onclick="window.location.href='jacket.html'" 
+style="background-image:url('hero\ img2.webp'); cursor:pointer;">
+<a href="jacket.html" class="mobile-tap-fix"></a>
+</div>
+
+
+<div class="hero-slide active" 
+onclick="window.location.href='jacket.html'" 
+style="background-image:url('hero\ img3.webp'); cursor:pointer;">
+<a href="productsss.html" class="mobile-tap-fix"></a>
+</div>
+
+
+
+<div class="hero-slide active" 
+onclick="window.location.href='jacket.html'" 
+style="background-image:url('banner\ new\ 1.webp'); cursor:pointer;">
+<a href="productsss.html" class="mobile-tap-fix"></a>
+</div>
+
+        <div class="slider-arrow prev-arrow" id="prevSlide">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+
+    
+        <div class="slider-arrow next-arrow" id="nextSlide">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+
+  
+        <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+            <span class="dot" data-slide="3"></span>
+        </div>
+    </div>
+</section> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Section 1 - 4 Images -->
+<section class="full-banner" id="section1">
+
+<!-- 
+    <div class="bg-slide current" style="background-image: url('women\ banner\ 1.webp');"></div> -->
+    
+    <div class="bg-slide current" style="background-image: url('women banner 1.webp');">
+   <a href="women.html?id=dresses" class="bg-click-link"></a>
+</div>
+<!-- 
+<div class="bg-slide" style="background-image: url('women banner 2.webp');">
+  <a href="sarees.html" class="bg-click-link"></a>
+</div> -->
+<!-- rrent" style="background-image: url('women\ banner\ 1.webp');"></div>  -->
+    
+    <div class="bg-slide current" style="background-image: url('women banner 2.webp');">
+   <a href="women.html?id=kurtis" class="bg-click-link"></a>
+</div>
+
+
+
+
+<div class="bg-slide" style="background-image: url('women banner 3.webp');">
+  <a href="women.html?id=tops" class="bg-click-link"></a>
+</div>
+
+<div class="bg-slide" style="background-image: url('women banner 4.webp');">
+  <a href="women.html?id=sarees" class="bg-click-link"></a>
+</div>
+
+
+<!-- 
+    <div class="bg-slide" style="background-image: url('women\ banner\ 2.webp');"></div>
+    <div class="bg-slide" style="background-image: url('women\ banner\ 3.webp');"></div>
+    <div class="bg-slide" style="background-image: url('women\ banner\ 4.webp');"></div> -->
+
+
+
+
+    <button class="arrow-btn arrow-left">‹</button>
+    <button class="arrow-btn arrow-right">›</button>
+
+
+    <div class="indicator-wrapper"></div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="full-banner" id="section2">
+   
+
+    <div class="bg-slide current" style="background-image: url('kid banner 1.webp');">
+        <a href="kids.html#boys" class="bg-click-link"></a>
+      </div>
+      
+      <div class="bg-slide" style="background-image: url('kid banner 2.webp');">
+        <a href="kids.html#girls" class="bg-click-link"></a>
+      </div>
+
+
+    <button class="arrow-btn arrow-left">‹</button>
+    <button class="arrow-btn arrow-right">›</button>
+
+    <div class="indicator-wrapper"></div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="full-banner" id="section3">
+   
+
+    <div class="bg-slide current" style="background-image: url('perfume\ banner\ 1.webp');"></div>
+    <div class="bg-slide" style="background-image: url('perfume\ banner\ 2.webp');"></div>
+
+
+    <button class="arrow-btn arrow-left">‹</button>
+    <button class="arrow-btn arrow-right">›</button>
+
+    <div class="indicator-wrapper"></div>
+
+  </section>
+
+
+<!-- BAS YE EK SECTION – KUCH AUR NAHI -->
+<section class="fixed-bg-section" id="fixedSection">
+    <a href="index.html" class="bg-click-link"></a>
+    <!-- Yahan kuch content daal sakte ho agar chaho, warna blank bhi chalega -->
+  </section>
+
+
+
+
+
+
+
+  <script>
+    document.querySelectorAll('.full-banner').forEach(banner => {
+      const slides = banner.querySelectorAll('.bg-slide');
+      const prevBtn = banner.querySelector('.arrow-left');
+      const nextBtn = banner.querySelector('.arrow-right');
+      const dotsContainer = banner.querySelector('.indicator-wrapper');
+      let currentIndex = 0;
+      let autoPlay;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.classList.add('indicator-dot');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(dot);
+      });
+      const dots = banner.querySelectorAll('.indicator-dot');
+
+      function show(index) {
+        slides.forEach((s, i) => {
+          s.classList.toggle('current', i === index);
+          dots[i].classList.toggle('active', i === index);
+        });
+        currentIndex = index;
+      }
+
+      function next() { show((currentIndex + 1) % slides.length); }
+      function prev() { show((currentIndex - 1 + slides.length) % slides.length); }
+      function goTo(n) {
+        clearInterval(autoPlay);
+        show(n);
+        startAuto();
+      }
+
+      function startAuto() {
+        autoPlay = setInterval(next, 5000);
+      }
+
+      nextBtn.addEventListener('click', () => { next(); clearInterval(autoPlay); startAuto(); });
+      prevBtn.addEventListener('click', () => { prev(); clearInterval(autoPlay); startAuto(); });
+
+      let startX = 0;
+      banner.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+      banner.addEventListener('touchend', e => {
+        const endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+        if (Math.abs(diff) > 50) {
+          diff > 0 ? next() : prev();
+          clearInterval(autoPlay); startAuto();
+        }
+      });
+
+      startAuto();
+    });
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        // Hamburger
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+
+// YE LINE YAHAN DAAL DE
+document.getElementById('mobileMenu').addEventListener('click', function(e) {
+    if (e.target === this) {
+        this.classList.remove('active');
+    }
+});
+
+        });
+
+
+        // Search
+        document.getElementById('openSearch').addEventListener('click', () => {
+            document.getElementById('searchOverlay').classList.add('active');
+        });
+        document.getElementById('closeSearch').addEventListener('click', () => {
+            document.getElementById('searchOverlay').classList.remove('active');
+        });
+
+        // Login
+        document.getElementById('openLogin').addEventListener('click', () => {
+            document.getElementById('loginOverlay').classList.add('active');
+        });
+        document.getElementById('closeLogin').addEventListener('click', () => {
+            document.getElementById('loginOverlay').classList.remove('active');
+        });
+
+        // Close on outside click
+        document.querySelectorAll('.search-overlay, .login-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) overlay.classList.remove('active');
+            });
+        });
+
+        // Esc key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") {
+                document.querySelectorAll('.search-overlay, .login-overlay, .mobile-menu').forEach(el => el.classList.remove('active'));
+            }
+        });
+
+        // Cart
+        window.addToCart = function() {
+            let c = document.getElementById('cartCount');
+            c.textContent = parseInt(c.textContent) + 1;
+            c.style.display = 'flex';
+        };
+
+        // Slider
+        // let i = 0;
+        // const slides = document.querySelectorAll('.hero-slide');
+        // setInterval(() => {
+        //     slides[i].classList.remove('active');
+        //     i = (i + 1) % slides.length;
+        //     slides[i].classList.add('active');
+        // }, 5000);
+
+
+
+// HERO SLIDER - Auto + Manual + Touch Swipe
+const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    let currentSlide = 0;
+    let autoSlideInterval;
+
+    function showSlide(n) {
+        slides.forEach(s => s.classList.remove('active'));
+        dots.forEach(d => d.classList.remove('active'));
+        currentSlide = (n + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        dots[currentSlide].classList.add('active');
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    
+    function startAutoSlide() {
+        autoSlideInterval = setInterval(nextSlide, 3000);
+        const speed = isMobile ? 7000 : 4000;   // ←← Ye line add/replace kar do
+    autoSlideInterval = setInterval(nextSlide, speed);
+    }
+    function stopAutoSlide() { clearInterval(autoSlideInterval); }
+
+    
+    nextBtn.onclick = () => { nextSlide(); stopAutoSlide(); startAutoSlide(); };
+    prevBtn.onclick = () => { prevSlide(); stopAutoSlide(); startAutoSlide(); };
+
+    dots.forEach((dot, i) => {
+        dot.onclick = () => { showSlide(i); stopAutoSlide(); startAutoSlide(); };
+    });
+
+    
+    let touchStartX = 0;
+    document.querySelector('.hero').addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+    document.querySelector('.hero').addEventListener('touchend', e => {
+        let touchEndX = e.changedTouches[0].screenX;
+        if (touchStartX - touchEndX > 50) { nextSlide(); stopAutoSlide(); startAutoSlide(); }
+        if (touchEndX - touchStartX > 50) { prevSlide(); stopAutoSlide(); startAutoSlide(); }
+    });
+
+    
+    document.querySelector('.hero').addEventListener('mouseenter', stopAutoSlide);
+    document.querySelector('.hero').addEventListener('mouseleave', startAutoSlide);
+
+    
+    startAutoSlide();
+
+
+
+// Mobile + Desktop dono pe 100% click kaam karega
+document.querySelectorAll('.hero-slide').forEach(slide => {
+    slide.style.cursor = 'pointer';
+    
+    // Touch + Click dono ke liye
+    slide.addEventListener('click', goToPage);
+    slide.addEventListener('touchend', goToPage);
+    
+    function goToPage(e) {
+        e.preventDefault();
+        const link = slide.getAttribute('data-link');
+        if (link) {
+            window.location.href = link;
+        }
+    }
+});
+
+
+
+
+
+
+
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- PREMIUM DARK FOOTER - GLAMORA (har page pe dikhega) -->
+<footer class="glamora-footer">
+    <div class="footer-container">
+        <!-- Column 1 -->
+        <div class="footer-col">
+            <h4>MAY WE HELP YOU?</h4>
+            <ul>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">My Order</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Email Unsubscribe</a></li>
+                <li><a href="#">Sitemap</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h4>THE COMPANY</h4>
+            <ul>
+                <li><a href="#">About GLAMORA</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Legal</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+                <li><a href="#">Cookie Settings</a></li>
+                <li><a href="#">Corporate Information</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h4>STORE LOCATOR</h4>
+            <div class="locator">
+                <a href="#" class="locator-link">Country/Region, City <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="newsletter">
+                <h4>SIGN UP FOR GLAMORA UPDATES</h4>
+                <p>By entering your email address below, you consent to receiving our newsletter with access to our latest collections, events and initiatives. More details on this are provided in our <a href="#">Privacy Policy</a>.</p>
+                <div class="email-input">
+                    <input type="email" placeholder="Email">
+                    <button><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="country">
+                <h4>COUNTRY/REGION</h4>
+                <p><u>India</u></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-container">
+            <div class="brand-name">GLAMORA</div>
+            <div class="copyright">© 2025 GLAMORA. All rights reserved.</div>
+        </div>
+    </div>
+</footer>
+
+<!-- FOOTER CSS (head mein ya style tag mein daal de) -->
+<style>
+
+.glamora-footer {
+    background: #000;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    padding: 80px 5% 0;
+    margin-top: 100px;
+}
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid #333;
+}
+.footer-col h4 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    opacity: 0.8;
+}
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-col ul li {
+    margin-bottom: 14px;
+}
+.footer-col ul li a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.footer-col ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+.locator-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.newsletter h4 { margin: 40px 0 15px; font-size: 13px; letter-spacing: 2px; }
+.newsletter p { font-size: 13px; line-height: 1.6; opacity: 0.8; margin-bottom: 20px; }
+.email-input {
+    display: flex;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 10px;
+    width: 100%;
+    max-width: 380px;
+}
+.email-input input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    flex: 1;
+    font-size: 15px;
+}
+.email-input button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.country h4 { margin: 50px 0 10px; font-size: 13px; letter-spacing: 2px; }
+.country p { font-size: 14px; }
+
+/* Bottom Bar */
+.footer-bottom {
+    background: #000;
+    padding: 30px 5%;
+    text-align: center;
+    border-top: 1px solid #333;
+}
+.footer-bottom-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.copyright {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 968px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .footer-bottom-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .brand-name { font-size: 28px; }
+}
+@media (max-width: 600px) {
+    .glamora-footer { padding: 60px 5% 0; }
+    .footer-col h4 { font-size: 12px; }
+    .email-input { max-width: 100%; }
+}
+/* Privacy Policy ka blue color hatao – bilkul white kar do */
+.newsletter p a,
+.footer-col a[href*="Privacy"] {
+    color: #fff !important;
+    text-decoration: underline !important;
+}
+
+/* Hover pe bhi white rahe */
+.newsletter p a:hover,
+.footer-col a:hover {
+    color: #fff !important;
+    opacity: 0.8;
+}
+
+</style>
+
+
+
+
+
+
+
+
+<script>
+    // GLAMORA ADD TO CART + CART COUNT – 100% WORKING (copy-paste ready)
+    
+    let cart = JSON.parse(localStorage.getItem("glamora_cart") || "[]");
+    
+    function updateCartCount() {
+        const total = cart.reduce((sum, item) => sum + item.qty, 0);
+        document.querySelectorAll(".cart-count, #cartCount").forEach(badge => {
+            if (total > 0) {
+                badge.textContent = total;
+                badge.style.display = "flex";
+            } else {
+                badge.style.display = "none";
+            }
+        });
+    }
+    
+    document.addEventListener("click", function(e) {
+        const btn = e.target.closest(".add-to-cart-btn");
+        if (!btn) return;
+    
+        e.preventDefault();
+        e.stopPropagation();
+    
+        const id = btn.dataset.id;
+        const name = btn.dataset.name || "Product";
+        const price = btn.dataset.price || "₹999";
+        const img = btn.dataset.img || "";
+    
+        const existing = cart.find(item => item.id === id);
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({ id, name, price, img, qty: 1 });
+        }
+    
+        localStorage.setItem("glamora_cart", JSON.stringify(cart));
+        updateCartCount();
+    
+        // Premium Toast
+        const toast = document.createElement("div");
+        toast.textContent = "✓ " + name + " added to cart!";
+        toast.style.cssText = "position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:#000; color:#fff; padding:16px 40px; border-radius:50px; z-index:99999; font-weight:600; box-shadow:0 15px 35px rgba(0,0,0,0.5); font-family:Arial;";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2200);
+    });
+    
+    // Page khulte hi count dikhao
+    updateCartCount();
+    
+
+
+
+
+
+
+
+
+
+// Strip ko 8 second tak force dikhao → phir scroll pe bhi hide ho sake
+let hasScrolled = false;
+
+window.addEventListener('scroll', function() {
+  if (window.scrollY > 50) {
+    hasScrolled = true;
+    document.body.classList.add('scrolled');
+  }
+});
+
+// 8 second baad strip hide kar do (chahe scroll kiya ho ya nahi)
+setTimeout(function() {
+  document.body.classList.add('scrolled');
+}, 10000);   // ← 8 second (10000 = 10 sec, 6000 = 6 sec – jo chahe kar do)
+
+
+    </script>
+
+
+
+
+
+
+
+<script src="cart.js"></script>
+
+</body>
+</html>

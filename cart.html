@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - GLAMORA</title>
+    <style>
+html {
+  scroll-behavior: smooth;
+}
+
+        body {font-family:Arial; background:#111; color:#fff; margin:0; padding:100px 20px 50px;}
+        .cart-item {display:flex; background:#000; margin:15px auto; max-width:600px; border-radius:16px; overflow:hidden;}
+        .cart-item img {width:120px; height:160px; object-fit:cover;}
+        .info {padding:20px; flex:1;}
+        .info h3 {margin:0 0 10px; font-size:18px;}
+        .remove {background:#e74c3c; color:#fff; border:none; width:40px; height:40px; border-radius:50%; font-size:20px;}
+        .total {text-align:center; font-size:28px; margin:50px 0 30px;}
+        .checkout-btn {display:block; margin:0 auto; padding:18px 80px; background:#e74c3c; color:#fff; border:none; border-radius:50px; font-size:18px; font-weight:bold;}
+    </style>
+</head>
+<body>
+    <!-- <h1 style="text-align:center; margin-bottom:40px;">MY CART</h1> -->
+    <h1 style="text-align:center; margin-bottom:20px;">MY CART</h1>
+
+    <!-- YE BACK BUTTON YAHAN DAAL DE -->
+    <div style="text-align:center; margin-bottom:40px;">
+        <button onclick="history.back()" style="
+            background:none;
+            border:2px solid #444;
+            color:#fff;
+            padding:14px 40px;
+            border-radius:50px;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+            display:inline-flex;
+            align-items:center;
+            gap:12px;
+            transition:0.3s;
+        ">
+            ← Continue Shopping
+        </button>
+    </div>
+
+
+    <div id="cartContainer"></div>
+    <div class="total">Total: ₹<span id="totalAmount">0</span></div>
+    <button class="checkout-btn">PROCEED TO CHECKOUT</button>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("glamora_cart") || "[]");
+        const container = document.getElementById("cartContainer");
+        let total = 0;
+
+        if (cart.length === 0) {
+            container.innerHTML = "<h2 style='text-align:center; opacity:0.5; margin:100px;'>Your cart is empty 😢</h2>";
+        } else {
+            cart.forEach((item, index) => {
+                const cleanPrice = parseFloat(item.price.replace(/[^0-9.]/g, '')) || 0;
+        total += cleanPrice * item.qty;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.img}">
+                        <div class="info">
+                            <h3>${item.name}</h3>
+                             <p>${item.price.split(" ")[0]} × ${item.qty}</p>
+                        </div>
+                        <button class="remove" onclick="this.parentElement.remove(); cart.splice(${index},1); localStorage.setItem('glamora_cart',JSON.stringify(cart)); location.reload();">×</button>
+                    </div>`;
+            });
+        }
+        document.getElementById("totalAmount").textContent = total.toLocaleString();
+    </script>
+</body>
+</html>
